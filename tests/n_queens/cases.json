@@ -1,0 +1,88 @@
+{
+  "profile": "n_queens",
+  "problem": "n_queens_count",
+  "reference": "problems/n_queens.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh n_queens",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "N = 5: 10 solutions"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "N = 6 has fewer solutions (4) than N = 5"
+    },
+    {
+      "id": "04",
+      "category": "trivial",
+      "source": "generated",
+      "note": "N = 1: one queen on a 1 x 1 board is one solution"
+    },
+    {
+      "id": "05",
+      "category": "no_solution",
+      "source": "generated",
+      "note": "N = 2 and N = 3 have no solution"
+    },
+    {
+      "id": "06",
+      "category": "classic",
+      "source": "generated",
+      "note": "the classic 8 x 8 board: 92 solutions"
+    },
+    {
+      "id": "07",
+      "category": "largest",
+      "source": "generated",
+      "note": "N = 12 and 11: without pruning the search runs out of time"
+    },
+    {
+      "id": "08",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "leading spaces, CRLF, no trailing newline"
+    },
+    {
+      "id": "09",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "10",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "11",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

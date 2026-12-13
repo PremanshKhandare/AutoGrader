@@ -1,0 +1,88 @@
+{
+  "profile": "dijkstra",
+  "problem": "dijkstra_shortest_paths",
+  "reference": "problems/dijkstra.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh dijkstra",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "two short edges beat one long edge"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "node 3 is unreachable"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "several competing paths"
+    },
+    {
+      "id": "05",
+      "category": "single_node",
+      "source": "generated",
+      "note": "n = 1: just '0'"
+    },
+    {
+      "id": "06",
+      "category": "unreachable",
+      "source": "generated",
+      "note": "nodes that cannot be reached print -1"
+    },
+    {
+      "id": "07",
+      "category": "directed",
+      "source": "generated",
+      "note": "an edge u -> v cannot be used from v to u"
+    },
+    {
+      "id": "08",
+      "category": "zero_weights",
+      "source": "generated",
+      "note": "weight-0 edges"
+    },
+    {
+      "id": "09",
+      "category": "multi_edges",
+      "source": "generated",
+      "note": "several edges between the same pair: the lightest counts"
+    },
+    {
+      "id": "10",
+      "category": "relaxation",
+      "source": "generated",
+      "note": "a path with more edges can be shorter (counting edges is wrong)"
+    },
+    {
+      "id": "11",
+      "category": "int_overflow",
+      "source": "generated",
+      "note": "distances above 2^31 - 1 (need long long)"
+    },
+    {
+      "id": "12",
+      "category": "large",
+      "source": "generated",
+      "note": "n = 2000, m = 20000"
+    }
+  ]
+}

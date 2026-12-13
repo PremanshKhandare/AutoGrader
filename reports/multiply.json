@@ -1,0 +1,669 @@
+{
+  "submission": "multiply.c",
+  "profile": "profile/multiply.json",
+  "rules_hash": "sha256:cbce68ead413247d9b4ed92d6e736b1a8103e4ffa0940aebb7722b01ed3cec35",
+  "grade": 75.66,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 1,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.8333,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 16.67,
+      "evidence": {
+        "tests_passed": 10,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 10 (int_overflow)",
+            "input": "65536 65536\n",
+            "expected": "4294967296\n",
+            "got": "0\n",
+            "note": ""
+          },
+          {
+            "category": "test 12 (random)",
+            "input": "65536 1945408073\n",
+            "expected": "127494263472128\n",
+            "got": "-1840709632\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "10/12 tests pass. First failure: input '65536 65536'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "main",
+            "cyclomatic": 1,
+            "length": 6
+          }
+        ],
+        "violations": [],
+        "cppcheck": "not installed"
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 0.5,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 5.0,
+      "evidence": {
+        "functions_defined": 1,
+        "expected_min": 2,
+        "names": [
+          "main"
+        ],
+        "helpers_called_from_main": []
+      },
+      "feedback": "Only 1 function(s) defined (expected at least 2)."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.551,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 5.51,
+      "evidence": {
+        "cases_run": 49,
+        "passed": 27,
+        "failing_by_category": {
+          "int_overflow": 6,
+          "fuzz": 16
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "int_overflow",
+            "input": "65536 65536\n",
+            "expected": "4294967296\n",
+            "got": "0\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "46341 46341\n",
+            "expected": "2147488281\n",
+            "got": "-2147479015\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "2147483647 2\n",
+            "expected": "4294967294\n",
+            "got": "-2\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "-2147483648 -1\n",
+            "expected": "2147483648\n",
+            "got": "-2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "-2147483648 -2147483648\n",
+            "expected": "4611686018427387904\n",
+            "got": "0\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "2147483647 2147483647\n",
+            "expected": "4611686014132420609\n",
+            "got": "1\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-254551521 -65536\n",
+            "expected": "16682288480256\n",
+            "got": "635502592\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "13244343 -1074480244\n",
+            "expected": "-14230784898259692\n",
+            "got": "826516756\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 -273\n",
+            "expected": "586263035904\n",
+            "got": "-2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2147483647 85\n",
+            "expected": "182536109995\n",
+            "got": "2147483563\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1844309046 454\n",
+            "expected": "-837316306884\n",
+            "got": "202315836\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-665 2147483647\n",
+            "expected": "-1428076625255\n",
+            "got": "-2147482983\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "46340 -835831967\n",
+            "expected": "-38732453350780\n",
+            "got": "-438275452\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 -1974805695\n",
+            "expected": "4240862937989775360\n",
+            "got": "-2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 1434043593\n",
+            "expected": "-3079585166486667264\n",
+            "got": "-2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "46341 -17795104\n",
+            "expected": "-824642914464\n",
+            "got": "-9193632\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1417462232 -266837568\n",
+            "expected": "378232174718731776\n",
+            "got": "-1329871360\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "65536 -46341\n",
+            "expected": "-3037003776\n",
+            "got": "1257963520\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "672 605775226\n",
+            "expected": "407080951872\n",
+            "got": "-940941248\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "439 1990269842\n",
+            "expected": "873728460638\n",
+            "got": "1850099550\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1232611928 -1810362648\n",
+            "expected": "-2231474593930465344\n",
+            "got": "-8966208\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 1415716292\n",
+            "expected": "-3040227587277193216\n",
+            "got": "0\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "27/49 edge cases pass. Failing: fuzz x16, int_overflow x6."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(1)",
+        "estimated": "O(1)",
+        "sizes": [
+          1,
+          10,
+          100
+        ],
+        "instruction_counts": [
+          122838,
+          122838,
+          122838
+        ],
+        "note": "This problem has no size parameter (every size gives the same input), so only O(1) can be shown."
+      },
+      "feedback": "Estimated O(1) (required O(1))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 0.66,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 6.6,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {
+          "UBSan: signed integer overflow": {
+            "input": "65536 65536\n",
+            "category": "test 10",
+            "message": "multiply.c:5:2: runtime error: signed integer overflow: 65536 * 65536 cannot be represented in type 'int'"
+          }
+        },
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "UBSan: signed integer overflow (input '65536 65536')"
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.1886,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 1.89,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.1886,
+        "heuristic_parts": {
+          "comments": 0.0,
+          "names": 0.0,
+          "spacing": 0.643,
+          "structure": 0.3
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Few or no comments; terse variable names; cramped formatting; everything in main()."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.75,
+        "most_similar_to": "submissions/multiply/other_multiply.c",
+        "threshold": 0.85,
+        "tokens": 34,
+        "compared_files": 1,
+        "ignored_identical_resubmission": [
+          "multiply.c"
+        ],
+        "top_matches": [
+          [
+            0.75,
+            "submissions/multiply/other_multiply.c"
+          ]
+        ],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.75 (safe)"
+    }
+  ],
+  "flags": [
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "int_overflow",
+      "input": "46341 46341\n",
+      "expected": "2147488281\n",
+      "got": "-2147479015\n",
+      "note": "",
+      "why": "46341 * 46341 = 2147488281 does not fit in a 32-bit int, and the program printed the wrapped value -2147479015: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "test 10 (int_overflow)",
+      "input": "65536 65536\n",
+      "expected": "4294967296\n",
+      "got": "0\n",
+      "note": "multiply.c:5:2: runtime error: signed integer overflow: 65536 * 65536 cannot be represented in type 'int'",
+      "why": "65536 * 65536 = 4294967296 does not fit in a 32-bit int, and the program printed the wrapped value 0: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "int_overflow",
+      "input": "2147483647 2\n",
+      "expected": "4294967294\n",
+      "got": "-2\n",
+      "note": "",
+      "why": "2147483647 * 2 = 4294967294 does not fit in a 32-bit int, and the program printed the wrapped value -2: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "65536 -46341\n",
+      "expected": "-3037003776\n",
+      "got": "1257963520\n",
+      "note": "",
+      "why": "65536 * -46341 = -3037003776 does not fit in a 32-bit int, and the program printed the wrapped value 1257963520: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "2147483647 85\n",
+      "expected": "182536109995\n",
+      "got": "2147483563\n",
+      "note": "",
+      "why": "2147483647 * 85 = 182536109995 does not fit in a 32-bit int, and the program printed the wrapped value 2147483563: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "672 605775226\n",
+      "expected": "407080951872\n",
+      "got": "-940941248\n",
+      "note": "",
+      "why": "672 * 605775226 = 407080951872 does not fit in a 32-bit int, and the program printed the wrapped value -940941248: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "int_overflow",
+      "input": "-2147483648 -1\n",
+      "expected": "2147483648\n",
+      "got": "-2147483648\n",
+      "note": "",
+      "why": "-2147483648 * -1 = 2147483648 does not fit in a 32-bit int, and the program printed the wrapped value -2147483648: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "439 1990269842\n",
+      "expected": "873728460638\n",
+      "got": "1850099550\n",
+      "note": "",
+      "why": "439 * 1990269842 = 873728460638 does not fit in a 32-bit int, and the program printed the wrapped value 1850099550: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "-1844309046 454\n",
+      "expected": "-837316306884\n",
+      "got": "202315836\n",
+      "note": "",
+      "why": "-1844309046 * 454 = -837316306884 does not fit in a 32-bit int, and the program printed the wrapped value 202315836: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "-665 2147483647\n",
+      "expected": "-1428076625255\n",
+      "got": "-2147482983\n",
+      "note": "",
+      "why": "-665 * 2147483647 = -1428076625255 does not fit in a 32-bit int, and the program printed the wrapped value -2147482983: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "46341 -17795104\n",
+      "expected": "-824642914464\n",
+      "got": "-9193632\n",
+      "note": "",
+      "why": "46341 * -17795104 = -824642914464 does not fit in a 32-bit int, and the program printed the wrapped value -9193632: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "-2147483648 -273\n",
+      "expected": "586263035904\n",
+      "got": "-2147483648\n",
+      "note": "",
+      "why": "-2147483648 * -273 = 586263035904 does not fit in a 32-bit int, and the program printed the wrapped value -2147483648: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "46340 -835831967\n",
+      "expected": "-38732453350780\n",
+      "got": "-438275452\n",
+      "note": "",
+      "why": "46340 * -835831967 = -38732453350780 does not fit in a 32-bit int, and the program printed the wrapped value -438275452: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "test 12 (random)",
+      "input": "65536 1945408073\n",
+      "expected": "127494263472128\n",
+      "got": "-1840709632\n",
+      "note": "",
+      "why": "65536 * 1945408073 = 127494263472128 does not fit in a 32-bit int, and the program printed the wrapped value -1840709632: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "-254551521 -65536\n",
+      "expected": "16682288480256\n",
+      "got": "635502592\n",
+      "note": "",
+      "why": "-254551521 * -65536 = 16682288480256 does not fit in a 32-bit int, and the program printed the wrapped value 635502592: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "13244343 -1074480244\n",
+      "expected": "-14230784898259692\n",
+      "got": "826516756\n",
+      "note": "",
+      "why": "13244343 * -1074480244 = -14230784898259692 does not fit in a 32-bit int, and the program printed the wrapped value 826516756: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "int_overflow",
+      "input": "2147483647 2147483647\n",
+      "expected": "4611686014132420609\n",
+      "got": "1\n",
+      "note": "",
+      "why": "2147483647 * 2147483647 = 4611686014132420609 does not fit in a 32-bit int, and the program printed the wrapped value 1: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "-1417462232 -266837568\n",
+      "expected": "378232174718731776\n",
+      "got": "-1329871360\n",
+      "note": "",
+      "why": "-1417462232 * -266837568 = 378232174718731776 does not fit in a 32-bit int, and the program printed the wrapped value -1329871360: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "-2147483648 1415716292\n",
+      "expected": "-3040227587277193216\n",
+      "got": "0\n",
+      "note": "",
+      "why": "-2147483648 * 1415716292 = -3040227587277193216 does not fit in a 32-bit int, and the program printed the wrapped value 0: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "-2147483648 1434043593\n",
+      "expected": "-3079585166486667264\n",
+      "got": "-2147483648\n",
+      "note": "",
+      "why": "-2147483648 * 1434043593 = -3079585166486667264 does not fit in a 32-bit int, and the program printed the wrapped value -2147483648: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "1232611928 -1810362648\n",
+      "expected": "-2231474593930465344\n",
+      "got": "-8966208\n",
+      "note": "",
+      "why": "1232611928 * -1810362648 = -2231474593930465344 does not fit in a 32-bit int, and the program printed the wrapped value -8966208: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "fuzz",
+      "input": "-2147483648 -1974805695\n",
+      "expected": "4240862937989775360\n",
+      "got": "-2147483648\n",
+      "note": "",
+      "why": "-2147483648 * -1974805695 = 4240862937989775360 does not fit in a 32-bit int, and the program printed the wrapped value -2147483648: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    },
+    {
+      "category": "int_overflow",
+      "input": "-2147483648 -2147483648\n",
+      "expected": "4611686018427387904\n",
+      "got": "0\n",
+      "note": "",
+      "why": "-2147483648 * -2147483648 = 4611686018427387904 does not fit in a 32-bit int, and the program printed the wrapped value 0: the multiplication overflowed (undefined behaviour in C). Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    }
+  ],
+  "suggestions": [
+    "Extract the core logic into a helper, e.g. `long long add(long long a, long long b)`, and call it from main.",
+    "Fix the sanitizer findings; recompile with -fsanitize=address,undefined to reproduce.",
+    "few or no comments",
+    "terse variable names",
+    "cramped formatting",
+    "everything in main()"
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "not installed (skipped)",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/multiply.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (1 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.83",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 0.50",
+    "[dispatch] logical (edge_cases) -> ok, score 0.55",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 0.66",
+    "[dispatch] readability (readability) -> ok, score 0.19",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[collate] grade 75.66/100",
+    "[write] multiply.json and multiply.txt"
+  ]
+}

@@ -1,0 +1,910 @@
+{
+  "submission": "divide_float.c",
+  "profile": "profile/divide.json",
+  "rules_hash": "sha256:0235f5d1c94ed9dc3145bdcbe7cb2394e79c181579b973e6d77794e4b7666026",
+  "grade": 68.43,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 0,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.0,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 0.0,
+      "evidence": {
+        "tests_passed": 0,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 01 (sample)",
+            "input": "17 5\n",
+            "expected": "3\n",
+            "got": "3.400000\n",
+            "note": ""
+          },
+          {
+            "category": "test 02 (general)",
+            "input": "100 10\n",
+            "expected": "10\n",
+            "got": "10.000000\n",
+            "note": ""
+          },
+          {
+            "category": "test 03 (general)",
+            "input": "7 2\n",
+            "expected": "3\n",
+            "got": "3.500000\n",
+            "note": ""
+          },
+          {
+            "category": "test 04 (general)",
+            "input": "-9 3\n",
+            "expected": "-3\n",
+            "got": "-3.000000\n",
+            "note": ""
+          },
+          {
+            "category": "test 05 (general)",
+            "input": "1000000 -7\n",
+            "expected": "-142857\n",
+            "got": "-142857.142857\n",
+            "note": ""
+          },
+          {
+            "category": "test 06 (exact)",
+            "input": "20 5\n",
+            "expected": "4\n",
+            "got": "4.000000\n",
+            "note": ""
+          },
+          {
+            "category": "test 07 (truncation)",
+            "input": "-7 2\n",
+            "expected": "-3\n",
+            "got": "-3.500000\n",
+            "note": ""
+          },
+          {
+            "category": "test 08 (smaller_dividend)",
+            "input": "3 7\n",
+            "expected": "0\n",
+            "got": "0.428571\n",
+            "note": ""
+          },
+          {
+            "category": "test 09 (one)",
+            "input": "2147483647 1\n",
+            "expected": "2147483647\n",
+            "got": "2147483647.000000\n",
+            "note": ""
+          },
+          {
+            "category": "test 10 (int_overflow)",
+            "input": "-2147483648 -1\n",
+            "expected": "2147483648\n",
+            "got": "2147483648.000000\n",
+            "note": ""
+          },
+          {
+            "category": "test 11 (whitespace)",
+            "input": "17   5\n",
+            "expected": "3\n",
+            "got": "3.400000\n",
+            "note": ""
+          },
+          {
+            "category": "test 12 (random)",
+            "input": "-1 832\n",
+            "expected": "0\n",
+            "got": "-0.001202\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "0/12 tests pass. First failure: input '17 5'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "ratio",
+            "cyclomatic": 1,
+            "length": 3
+          },
+          {
+            "name": "main",
+            "cyclomatic": 3,
+            "length": 10
+          }
+        ],
+        "violations": [],
+        "cppcheck": []
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "functions_defined": 2,
+        "expected_min": 2,
+        "names": [
+          "ratio",
+          "main"
+        ],
+        "helpers_called_from_main": [
+          "ratio"
+        ]
+      },
+      "feedback": "2 function(s): ratio, main."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 0.0,
+      "evidence": {
+        "cases_run": 44,
+        "passed": 0,
+        "failing_by_category": {
+          "exact": 3,
+          "truncation": 4,
+          "smaller_dividend": 2,
+          "one": 3,
+          "int_overflow": 1,
+          "whitespace": 6,
+          "fuzz": 25
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "exact",
+            "input": "20 5\n",
+            "expected": "4\n",
+            "got": "4.000000\n",
+            "note": ""
+          },
+          {
+            "category": "exact",
+            "input": "-20 5\n",
+            "expected": "-4\n",
+            "got": "-4.000000\n",
+            "note": ""
+          },
+          {
+            "category": "exact",
+            "input": "0 7\n",
+            "expected": "0\n",
+            "got": "0.000000\n",
+            "note": ""
+          },
+          {
+            "category": "truncation",
+            "input": "-7 2\n",
+            "expected": "-3\n",
+            "got": "-3.500000\n",
+            "note": ""
+          },
+          {
+            "category": "truncation",
+            "input": "7 -2\n",
+            "expected": "-3\n",
+            "got": "-3.500000\n",
+            "note": ""
+          },
+          {
+            "category": "truncation",
+            "input": "-7 -2\n",
+            "expected": "3\n",
+            "got": "3.500000\n",
+            "note": ""
+          },
+          {
+            "category": "truncation",
+            "input": "-1 2\n",
+            "expected": "0\n",
+            "got": "-0.500000\n",
+            "note": ""
+          },
+          {
+            "category": "smaller_dividend",
+            "input": "3 7\n",
+            "expected": "0\n",
+            "got": "0.428571\n",
+            "note": ""
+          },
+          {
+            "category": "smaller_dividend",
+            "input": "-3 7\n",
+            "expected": "0\n",
+            "got": "-0.428571\n",
+            "note": ""
+          },
+          {
+            "category": "one",
+            "input": "2147483647 1\n",
+            "expected": "2147483647\n",
+            "got": "2147483647.000000\n",
+            "note": ""
+          },
+          {
+            "category": "one",
+            "input": "-2147483648 1\n",
+            "expected": "-2147483648\n",
+            "got": "-2147483648.000000\n",
+            "note": ""
+          },
+          {
+            "category": "one",
+            "input": "2147483647 -1\n",
+            "expected": "-2147483647\n",
+            "got": "-2147483647.000000\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "-2147483648 -1\n",
+            "expected": "2147483648\n",
+            "got": "2147483648.000000\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "17   5\n",
+            "expected": "3\n",
+            "got": "3.400000\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "\t17 \t 5\n",
+            "expected": "3\n",
+            "got": "3.400000\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "17 5",
+            "expected": "3\n",
+            "got": "3.400000\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "  17 5  \n",
+            "expected": "3\n",
+            "got": "3.400000\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "17 5\r\n",
+            "expected": "3\n",
+            "got": "3.400000\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "17\n5\n",
+            "expected": "3\n",
+            "got": "3.400000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-254551521 7\n",
+            "expected": "-36364503\n",
+            "got": "-36364503.000000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1786971706 -516\n",
+            "expected": "3463123\n",
+            "got": "3463123.461240\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1 2147483647\n",
+            "expected": "0\n",
+            "got": "0.000000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-156560267 -2147483648\n",
+            "expected": "0\n",
+            "got": "0.072904\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1 803\n",
+            "expected": "0\n",
+            "got": "0.001245\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-146464553 -818\n",
+            "expected": "179052\n",
+            "got": "179052.020782\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1950064101 -871\n",
+            "expected": "2238879\n",
+            "got": "2238879.564868\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-621743136 -1\n",
+            "expected": "621743136\n",
+            "got": "621743136.000000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "34797510 -1\n",
+            "expected": "-34797510\n",
+            "got": "-34797510.000000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "675832417 1\n",
+            "expected": "675832417\n",
+            "got": "675832417.000000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1443095139 -705\n",
+            "expected": "2046943\n",
+            "got": "2046943.459574\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 959\n",
+            "expected": "-2239294\n",
+            "got": "-2239294.732013\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "732299722 -148\n",
+            "expected": "-4947971\n",
+            "got": "-4947971.094595\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1 -1\n",
+            "expected": "-1\n",
+            "got": "-1.000000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1492886357 -49\n",
+            "expected": "-30467068\n",
+            "got": "-30467068.510204\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "7 15\n",
+            "expected": "0\n",
+            "got": "0.466667\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1359198495 603\n",
+            "expected": "2254060\n",
+            "got": "2254060.522388\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1417462232 63\n",
+            "expected": "-22499400\n",
+            "got": "-22499400.507937\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-877552382 -1\n",
+            "expected": "877552382\n",
+            "got": "877552382.000000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1155614089 -789\n",
+            "expected": "-1464656\n",
+            "got": "-1464656.640051\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-63560559 344\n",
+            "expected": "-184769\n",
+            "got": "-184769.066860\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2 -2147483648\n",
+            "expected": "0\n",
+            "got": "0.000000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1990269842 931\n",
+            "expected": "2137776\n",
+            "got": "2137776.414608\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2 474\n",
+            "expected": "0\n",
+            "got": "0.004219\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1232611928 -840\n",
+            "expected": "-1467395\n",
+            "got": "-1467395.152381\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "0/44 edge cases pass. Failing: exact x3, fuzz x25, int_overflow x1, one x3, smaller_dividend x2, truncation x4, whitespace x6."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(1)",
+        "estimated": "O(1)",
+        "sizes": [
+          1,
+          10,
+          100
+        ],
+        "instruction_counts": [
+          123743,
+          123743,
+          123743
+        ],
+        "note": "This problem has no size parameter (every size gives the same input), so only O(1) can be shown."
+      },
+      "feedback": "Estimated O(1) (required O(1))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {},
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "ASan/UBSan clean."
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.8429,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 8.43,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.8429,
+        "heuristic_parts": {
+          "comments": 0.5,
+          "names": 1.0,
+          "spacing": 0.964,
+          "structure": 1.0
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Looks readable."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.3333,
+        "most_similar_to": "submissions/divide/divide.c",
+        "threshold": 0.85,
+        "tokens": 76,
+        "compared_files": 1,
+        "ignored_identical_resubmission": [
+          "divide_float.c"
+        ],
+        "top_matches": [
+          [
+            0.3333,
+            "submissions/divide/divide.c"
+          ]
+        ],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.33 (safe)"
+    }
+  ],
+  "flags": [
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "exact",
+      "input": "0 7\n",
+      "expected": "0\n",
+      "got": "0.000000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "whitespace",
+      "input": "17 5",
+      "expected": "3\n",
+      "got": "3.400000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 08 (smaller_dividend)",
+      "input": "3 7\n",
+      "expected": "0\n",
+      "got": "0.428571\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 03 (general)",
+      "input": "7 2\n",
+      "expected": "3\n",
+      "got": "3.500000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "truncation",
+      "input": "-1 2\n",
+      "expected": "0\n",
+      "got": "-0.500000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "smaller_dividend",
+      "input": "-3 7\n",
+      "expected": "0\n",
+      "got": "-0.428571\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 07 (truncation)",
+      "input": "-7 2\n",
+      "expected": "-3\n",
+      "got": "-3.500000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 04 (general)",
+      "input": "-9 3\n",
+      "expected": "-3\n",
+      "got": "-3.000000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "fuzz",
+      "input": "1 -1\n",
+      "expected": "-1\n",
+      "got": "-1.000000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "whitespace",
+      "input": "17\n5\n",
+      "expected": "3\n",
+      "got": "3.400000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 01 (sample)",
+      "input": "17 5\n",
+      "expected": "3\n",
+      "got": "3.400000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 06 (exact)",
+      "input": "20 5\n",
+      "expected": "4\n",
+      "got": "4.000000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "truncation",
+      "input": "7 -2\n",
+      "expected": "-3\n",
+      "got": "-3.500000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "fuzz",
+      "input": "7 15\n",
+      "expected": "0\n",
+      "got": "0.466667\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "exact",
+      "input": "-20 5\n",
+      "expected": "-4\n",
+      "got": "-4.000000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "truncation",
+      "input": "-7 -2\n",
+      "expected": "3\n",
+      "got": "3.500000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "fuzz",
+      "input": "1 803\n",
+      "expected": "0\n",
+      "got": "0.001245\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "whitespace",
+      "input": "17 5\r\n",
+      "expected": "3\n",
+      "got": "3.400000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "fuzz",
+      "input": "2 474\n",
+      "expected": "0\n",
+      "got": "0.004219\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 12 (random)",
+      "input": "-1 832\n",
+      "expected": "0\n",
+      "got": "-0.001202\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 02 (general)",
+      "input": "100 10\n",
+      "expected": "10\n",
+      "got": "10.000000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 11 (whitespace)",
+      "input": "17   5\n",
+      "expected": "3\n",
+      "got": "3.400000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "whitespace",
+      "input": "\t17 \t 5\n",
+      "expected": "3\n",
+      "got": "3.400000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "whitespace",
+      "input": "  17 5  \n",
+      "expected": "3\n",
+      "got": "3.400000\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    },
+    {
+      "category": "test 05 (general)",
+      "input": "1000000 -7\n",
+      "expected": "-142857\n",
+      "got": "-142857.142857\n",
+      "note": "",
+      "why": "The program printed a floating-point value. Print the integer quotient (integer division of the two integers, format %d / %lld)."
+    }
+  ],
+  "suggestions": [],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "Cppcheck 2.13.0",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/divide.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (0 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.00",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 1.00",
+    "[dispatch] logical (edge_cases) -> ok, score 0.00",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 1.00",
+    "[dispatch] readability (readability) -> ok, score 0.84",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[profile] correctness 0.00 < 0.50; no other profile matches either",
+    "[collate] grade 68.43/100",
+    "[write] divide_float.json and divide_float.txt"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "profile": "multiply",
+  "problem": "multiply_two_integers",
+  "reference": "problems/multiply.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh multiply",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "two small positive numbers"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "negative times positive"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "two negatives give a positive product"
+    },
+    {
+      "id": "05",
+      "category": "general",
+      "source": "generated",
+      "note": "larger values that still fit in int"
+    },
+    {
+      "id": "06",
+      "category": "zero",
+      "source": "generated",
+      "note": "a factor is 0, so the product is 0"
+    },
+    {
+      "id": "07",
+      "category": "identity",
+      "source": "generated",
+      "note": "multiplying by 1 or -1 at the 32-bit limits"
+    },
+    {
+      "id": "08",
+      "category": "negatives",
+      "source": "generated",
+      "note": "sign rules: negative x positive, negative x negative"
+    },
+    {
+      "id": "09",
+      "category": "boundaries",
+      "source": "generated",
+      "note": "largest products that still fit in a 32-bit int"
+    },
+    {
+      "id": "10",
+      "category": "int_overflow",
+      "source": "generated",
+      "note": "product does not fit in a 32-bit int (needs long long arithmetic)"
+    },
+    {
+      "id": "11",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "unusual spacing, tabs, CRLF, no trailing newline"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

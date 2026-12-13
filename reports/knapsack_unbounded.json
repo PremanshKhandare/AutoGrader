@@ -1,0 +1,726 @@
+{
+  "submission": "knapsack_unbounded.c",
+  "profile": "profile/knapsack.json",
+  "rules_hash": "sha256:c13384bc994880d455d61c19a64a6e11a12ceee2aa8bcb1ff4409db6a4a3a2d5",
+  "grade": 79.59,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 0,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.4167,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 8.33,
+      "evidence": {
+        "tests_passed": 5,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 02 (general)",
+            "input": "3 50\n10 60\n20 100\n30 120\n",
+            "expected": "220\n",
+            "got": "300\n",
+            "note": ""
+          },
+          {
+            "category": "test 03 (general)",
+            "input": "3 10\n5 10\n4 40\n6 30\n",
+            "expected": "70\n",
+            "got": "80\n",
+            "note": ""
+          },
+          {
+            "category": "test 04 (general)",
+            "input": "5 15\n12 4\n2 2\n1 1\n1 2\n4 10\n",
+            "expected": "15\n",
+            "got": "36\n",
+            "note": ""
+          },
+          {
+            "category": "test 07 (take_all)",
+            "input": "3 100\n10 1\n20 2\n30 3\n",
+            "expected": "6\n",
+            "got": "10\n",
+            "note": ""
+          },
+          {
+            "category": "test 09 (reuse_trap)",
+            "input": "1 10\n3 5\n",
+            "expected": "5\n",
+            "got": "15\n",
+            "note": ""
+          },
+          {
+            "category": "test 10 (large_n)",
+            "input": "100 2000\n1 1\n38 54\n75 107\n15 160\n52 213\n89 266\n29 319\n66 372\n6 425\n43 478\n80 531\n20 584\n57 637\n94 690\n34 743\n71 796\n11 849\n48 902\n85 955\n25 8\n62 61\n2 114\n39 167\n76 220\n16 273\n53 326\n90 379\n30 432\n67 485\n7 538\n44 591\n81 644\n21 697\n58 750\n95 803\n35 856\n72 909\n12 962\n49 15\n86 68\n26 121\n63 174\n3 227\n40 280\n77 333\n17 386\n54 439\n91 492\n31 545\n68 598\n8 651\n45 704\n82 757\n22 810\n59 863\n96 916\n36 969\n73 22\n13 75\n50 128\n87 181\n27 234\n64 287\n4 340\n41 393\n78 446\n18 499\n55 552\n92 605\n32 658\n69 711\n9 764\n46 817\n83 870\n23 923\n60 976\n97 29\n37 82\n74 135\n14 188\n51 241\n88 294\n28 347\n65 400\n5 453\n42 506\n79 559\n19 612\n56 665\n93 718\n33 771\n70 824\n10 877\n47 930\n84 983\n24 36\n61 89\n1 142\n38 195\n75 248\n",
+            "expected": "34834\n",
+            "got": "284000\n",
+            "note": ""
+          },
+          {
+            "category": "test 12 (random)",
+            "input": "2 20\n17 65\n4 28\n",
+            "expected": "65\n",
+            "got": "140\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "5/12 tests pass. First failure: input '3 50\\n10 60\\n20 100\\n30 120'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "add_item",
+            "cyclomatic": 3,
+            "length": 7
+          },
+          {
+            "name": "main",
+            "cyclomatic": 6,
+            "length": 18
+          }
+        ],
+        "violations": [],
+        "cppcheck": []
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "functions_defined": 2,
+        "expected_min": 2,
+        "names": [
+          "add_item",
+          "main"
+        ],
+        "helpers_called_from_main": [
+          "add_item"
+        ]
+      },
+      "feedback": "2 function(s): add_item, main."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.4103,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 4.1,
+      "evidence": {
+        "cases_run": 39,
+        "passed": 16,
+        "failing_by_category": {
+          "greedy_fails": 1,
+          "take_all": 1,
+          "reuse_trap": 2,
+          "large_n": 2,
+          "fuzz": 17
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "greedy_fails",
+            "input": "3 50\n10 60\n20 100\n30 120\n",
+            "expected": "220\n",
+            "got": "300\n",
+            "note": ""
+          },
+          {
+            "category": "take_all",
+            "input": "3 100\n10 1\n20 2\n30 3\n",
+            "expected": "6\n",
+            "got": "10\n",
+            "note": ""
+          },
+          {
+            "category": "reuse_trap",
+            "input": "1 10\n3 5\n",
+            "expected": "5\n",
+            "got": "15\n",
+            "note": ""
+          },
+          {
+            "category": "reuse_trap",
+            "input": "2 9\n3 10\n4 11\n",
+            "expected": "21\n",
+            "got": "30\n",
+            "note": ""
+          },
+          {
+            "category": "large_n",
+            "input": "100 2000\n1 1\n38 54\n75 107\n15 160\n52 213\n89 266\n29 319\n66 372\n6 425\n43 478\n80 531\n20 584\n57 637\n94 690\n34 743\n71 796\n11 849\n48 902\n85 955\n25 8\n62 61\n2 114\n39 167\n76 220\n16 273\n53 326\n90 379\n30 432\n67 485\n7 538\n44 591\n81 644\n21 697\n58 750\n95 803\n35 856\n72 909\n12 962\n49 15\n86 68\n26 121\n63 174\n3 227\n40 280\n77 333\n17 386\n54 439\n91 492\n31 545\n68 598\n8 651\n45 704\n82 757\n22 810\n59 863\n96 916\n36 969\n73 22\n13 75\n50 128\n87 181\n27 234\n64 287\n4 340\n41 393\n78 446\n18 499\n55 552\n92 605\n32 658\n69 711\n9 764\n46 817\n83 870\n23 923\n60 976\n97 29\n37 82\n74 135\n14 188\n51 241\n88 294\n28 347\n65 400\n5 453\n42 506\n79 559\n19 612\n56 665\n93 718\n33 771\n70 824\n10 877\n47 930\n84 983\n24 36\n61 89\n1 142\n38 195\n75 248\n",
+            "expected": "34834\n",
+            "got": "284000\n",
+            "note": ""
+          },
+          {
+            "category": "large_n",
+            "input": "100 10000\n1 1\n38 54\n75 107\n15 160\n52 213\n89 266\n29 319\n66 372\n6 425\n43 478\n80 531\n20 584\n57 637\n94 690\n34 743\n71 796\n11 849\n48 902\n85 955\n25 8\n62 61\n2 114\n39 167\n76 220\n16 273\n53 326\n90 379\n30 432\n67 485\n7 538\n44 591\n81 644\n21 697\n58 750\n95 803\n35 856\n72 909\n12 962\n49 15\n86 68\n26 121\n63 174\n3 227\n40 280\n77 333\n17 386\n54 439\n91 492\n31 545\n68 598\n8 651\n45 704\n82 757\n22 810\n59 863\n96 916\n36 969\n73 22\n13 75\n50 128\n87 181\n27 234\n64 287\n4 340\n41 393\n78 446\n18 499\n55 552\n92 605\n32 658\n69 711\n9 764\n46 817\n83 870\n23 923\n60 976\n97 29\n37 82\n74 135\n14 188\n51 241\n88 294\n28 347\n65 400\n5 453\n42 506\n79 559\n19 612\n56 665\n93 718\n33 771\n70 824\n10 877\n47 930\n84 983\n24 36\n61 89\n1 142\n38 195\n75 248\n",
+            "expected": "47450\n",
+            "got": "1420000\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "8 7\n1 11\n19 4\n3 12\n12 30\n1 3\n1 44\n20 61\n20 59\n",
+            "expected": "70\n",
+            "got": "308\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "5 35\n3 82\n10 61\n12 34\n8 83\n7 58\n",
+            "expected": "284\n",
+            "got": "902\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "9 42\n1 65\n3 0\n11 18\n16 84\n13 21\n2 9\n19 63\n6 9\n18 27\n",
+            "expected": "221\n",
+            "got": "2730\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "5 29\n2 53\n9 84\n2 22\n9 19\n10 19\n",
+            "expected": "178\n",
+            "got": "742\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "5 17\n4 99\n6 53\n14 98\n4 67\n4 62\n",
+            "expected": "228\n",
+            "got": "396\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "7 42\n9 82\n7 44\n4 89\n6 74\n9 19\n11 100\n15 92\n",
+            "expected": "389\n",
+            "got": "890\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2 5\n13 27\n2 36\n",
+            "expected": "36\n",
+            "got": "72\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "12 20\n10 58\n3 74\n9 9\n14 25\n4 50\n7 90\n15 64\n8 46\n7 65\n14 22\n19 26\n10 7\n",
+            "expected": "229\n",
+            "got": "444\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "6 34\n5 63\n18 60\n11 17\n5 6\n20 21\n5 69\n",
+            "expected": "198\n",
+            "got": "414\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2 45\n11 21\n1 85\n",
+            "expected": "106\n",
+            "got": "3825\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "5 17\n14 51\n19 35\n17 14\n13 35\n7 38\n",
+            "expected": "51\n",
+            "got": "76\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "12 37\n13 6\n12 56\n8 99\n16 21\n13 39\n1 9\n16 50\n10 54\n16 23\n13 80\n16 20\n10 75\n",
+            "expected": "263\n",
+            "got": "441\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "6 41\n20 44\n7 21\n17 72\n15 85\n16 84\n1 92\n",
+            "expected": "282\n",
+            "got": "3772\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "8 42\n4 3\n12 60\n3 17\n19 42\n12 96\n10 38\n19 42\n19 37\n",
+            "expected": "214\n",
+            "got": "322\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "10 12\n17 95\n9 9\n18 88\n20 26\n11 65\n11 41\n15 34\n3 97\n17 75\n19 70\n",
+            "expected": "106\n",
+            "got": "388\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "4 22\n17 10\n1 87\n19 42\n19 29\n",
+            "expected": "129\n",
+            "got": "1914\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "3 30\n16 87\n5 68\n20 79\n",
+            "expected": "155\n",
+            "got": "408\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "16/39 edge cases pass. Failing: fuzz x17, greedy_fails x1, large_n x2, reuse_trap x2, take_all x1."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(n)",
+        "estimated": "O(n)",
+        "sizes": [
+          25,
+          50,
+          100
+        ],
+        "instruction_counts": [
+          673566,
+          1162816,
+          2138442
+        ],
+        "note": ""
+      },
+      "feedback": "Estimated O(n) (required O(n))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {},
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "ASan/UBSan clean."
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.715,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 7.15,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.715,
+        "heuristic_parts": {
+          "comments": 0.25,
+          "names": 0.8,
+          "spacing": 1.0,
+          "structure": 1.0
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Few or no comments."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.381,
+        "most_similar_to": "submissions/knapsack/knapsack_greedy.c",
+        "threshold": 0.85,
+        "tokens": 185,
+        "compared_files": 1,
+        "ignored_identical_resubmission": [],
+        "top_matches": [
+          [
+            0.381,
+            "submissions/knapsack/knapsack_greedy.c"
+          ]
+        ],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.38 (safe)"
+    }
+  ],
+  "flags": [
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "test 09 (reuse_trap)",
+      "input": "1 10\n3 5\n",
+      "expected": "5\n",
+      "got": "15\n",
+      "note": "",
+      "why": "The program printed 15, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "reuse_trap",
+      "input": "2 9\n3 10\n4 11\n",
+      "expected": "21\n",
+      "got": "30\n",
+      "note": "",
+      "why": "The program printed 30, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "2 5\n13 27\n2 36\n",
+      "expected": "36\n",
+      "got": "72\n",
+      "note": "",
+      "why": "The program printed 72, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "test 12 (random)",
+      "input": "2 20\n17 65\n4 28\n",
+      "expected": "65\n",
+      "got": "140\n",
+      "note": "",
+      "why": "The program printed 140, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "2 45\n11 21\n1 85\n",
+      "expected": "106\n",
+      "got": "3825\n",
+      "note": "",
+      "why": "The program printed 3825, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "test 03 (general)",
+      "input": "3 10\n5 10\n4 40\n6 30\n",
+      "expected": "70\n",
+      "got": "80\n",
+      "note": "",
+      "why": "The program printed 80, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "test 07 (take_all)",
+      "input": "3 100\n10 1\n20 2\n30 3\n",
+      "expected": "6\n",
+      "got": "10\n",
+      "note": "",
+      "why": "The program printed 10, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "3 30\n16 87\n5 68\n20 79\n",
+      "expected": "155\n",
+      "got": "408\n",
+      "note": "",
+      "why": "The program printed 408, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "test 02 (general)",
+      "input": "3 50\n10 60\n20 100\n30 120\n",
+      "expected": "220\n",
+      "got": "300\n",
+      "note": "",
+      "why": "The program printed 300, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "test 04 (general)",
+      "input": "5 15\n12 4\n2 2\n1 1\n1 2\n4 10\n",
+      "expected": "15\n",
+      "got": "36\n",
+      "note": "",
+      "why": "The program printed 36, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "4 22\n17 10\n1 87\n19 42\n19 29\n",
+      "expected": "129\n",
+      "got": "1914\n",
+      "note": "",
+      "why": "The program printed 1914, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "5 17\n4 99\n6 53\n14 98\n4 67\n4 62\n",
+      "expected": "228\n",
+      "got": "396\n",
+      "note": "",
+      "why": "The program printed 396, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "5 29\n2 53\n9 84\n2 22\n9 19\n10 19\n",
+      "expected": "178\n",
+      "got": "742\n",
+      "note": "",
+      "why": "The program printed 742, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "5 35\n3 82\n10 61\n12 34\n8 83\n7 58\n",
+      "expected": "284\n",
+      "got": "902\n",
+      "note": "",
+      "why": "The program printed 902, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "5 17\n14 51\n19 35\n17 14\n13 35\n7 38\n",
+      "expected": "51\n",
+      "got": "76\n",
+      "note": "",
+      "why": "The program printed 76, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "6 34\n5 63\n18 60\n11 17\n5 6\n20 21\n5 69\n",
+      "expected": "198\n",
+      "got": "414\n",
+      "note": "",
+      "why": "The program printed 414, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "6 41\n20 44\n7 21\n17 72\n15 85\n16 84\n1 92\n",
+      "expected": "282\n",
+      "got": "3772\n",
+      "note": "",
+      "why": "The program printed 3772, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "7 42\n9 82\n7 44\n4 89\n6 74\n9 19\n11 100\n15 92\n",
+      "expected": "389\n",
+      "got": "890\n",
+      "note": "",
+      "why": "The program printed 890, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "8 7\n1 11\n19 4\n3 12\n12 30\n1 3\n1 44\n20 61\n20 59\n",
+      "expected": "70\n",
+      "got": "308\n",
+      "note": "",
+      "why": "The program printed 308, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "8 42\n4 3\n12 60\n3 17\n19 42\n12 96\n10 38\n19 42\n19 37\n",
+      "expected": "214\n",
+      "got": "322\n",
+      "note": "",
+      "why": "The program printed 322, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "9 42\n1 65\n3 0\n11 18\n16 84\n13 21\n2 9\n19 63\n6 9\n18 27\n",
+      "expected": "221\n",
+      "got": "2730\n",
+      "note": "",
+      "why": "The program printed 2730, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "10 12\n17 95\n9 9\n18 88\n20 26\n11 65\n11 41\n15 34\n3 97\n17 75\n19 70\n",
+      "expected": "106\n",
+      "got": "388\n",
+      "note": "",
+      "why": "The program printed 388, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "12 20\n10 58\n3 74\n9 9\n14 25\n4 50\n7 90\n15 64\n8 46\n7 65\n14 22\n19 26\n10 7\n",
+      "expected": "229\n",
+      "got": "444\n",
+      "note": "",
+      "why": "The program printed 444, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "fuzz",
+      "input": "12 37\n13 6\n12 56\n8 99\n16 21\n13 39\n1 9\n16 50\n10 54\n16 23\n13 80\n16 20\n10 75\n",
+      "expected": "263\n",
+      "got": "441\n",
+      "note": "",
+      "why": "The program printed 441, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    },
+    {
+      "category": "test 10 (large_n)",
+      "input": "100 2000\n1 1\n38 54\n75 107\n15 160\n52 213\n89 266\n29 319\n66 372\n6 425\n43 478\n80 531\n20 584\n57 637\n94 690\n34 743\n71 796\n11 849\n48 902\n85 955\n25 8\n62 61\n2 114\n39 167\n76 220\n16 273\n53 326\n90 379\n30 432\n67 485\n7 538\n44 591\n81 644\n21 697\n58 750\n95 803\n35 856\n72 909\n12 962\n49 15\n86 68\n26 121\n63 174\n3 227\n40 280\n77 333\n17 386\n54 439\n91 492\n31 545\n68 598\n8 651\n45 704\n82 757\n22 810\n59 863\n96 916\n36 969\n73 22\n13 75\n50 128\n87 181\n27 234\n64 287\n4 340\n41 393\n78 446\n18 499\n55 552\n92 605\n32 658\n69 711\n9 764\n46 817\n83 870\n23 923\n60 976\n97 29\n37 82\n74 135\n14 188\n51 241\n88 294\n28 347\n65 400\n5 453\n42 506\n79 559\n19 612\n56 665\n93 718\n33 771\n70 824\n10 877\n47 930\n84 983\n24 36\n61 89\n1 142\n38 195\n75 248\n",
+      "expected": "34834\n",
+      "got": "284000\n",
+      "note": "",
+      "why": "The program printed 284000, which needs some item more than once (unbounded knapsack). In 0/1 knapsack each item is used at most once: loop the capacity DOWNWARDS in a 1-D table, or use a 2-D table dp[i][c]."
+    }
+  ],
+  "suggestions": [
+    "few or no comments"
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "Cppcheck 2.13.0",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/knapsack.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (0 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.42",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 1.00",
+    "[dispatch] logical (edge_cases) -> ok, score 0.41",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 1.00",
+    "[dispatch] readability (readability) -> ok, score 0.71",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[profile] correctness 0.42 < 0.50; no other profile matches either",
+    "[collate] grade 79.59/100",
+    "[write] knapsack_unbounded.json and knapsack_unbounded.txt"
+  ]
+}

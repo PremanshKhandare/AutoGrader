@@ -1,0 +1,731 @@
+{
+  "submission": "n_queens_no_diagonals.c",
+  "profile": "profile/n_queens.json",
+  "rules_hash": "sha256:4b6b2c22a0729411970dd20f8ef6fc9fd0b958bfd3d5623709b4e5eee0c55bce",
+  "grade": 61.48,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 0,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.0833,
+      "weight": 0.25,
+      "effective_weight": 0.25,
+      "contribution": 2.08,
+      "evidence": {
+        "tests_passed": 1,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 01 (sample)",
+            "input": "4\n",
+            "expected": "2\n",
+            "got": "24\n",
+            "note": ""
+          },
+          {
+            "category": "test 02 (general)",
+            "input": "5\n",
+            "expected": "10\n",
+            "got": "120\n",
+            "note": ""
+          },
+          {
+            "category": "test 03 (general)",
+            "input": "6\n",
+            "expected": "4\n",
+            "got": "720\n",
+            "note": ""
+          },
+          {
+            "category": "test 05 (no_solution)",
+            "input": "2\n",
+            "expected": "0\n",
+            "got": "2\n",
+            "note": ""
+          },
+          {
+            "category": "test 06 (classic)",
+            "input": "8\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "test 07 (largest)",
+            "input": "12\n",
+            "expected": "14200\n",
+            "got": "(timeout)",
+            "note": ""
+          },
+          {
+            "category": "test 08 (whitespace)",
+            "input": "  8\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "test 09 (random)",
+            "input": " 2\n",
+            "expected": "0\n",
+            "got": "2\n",
+            "note": ""
+          },
+          {
+            "category": "test 10 (random)",
+            "input": "9",
+            "expected": "352\n",
+            "got": "362880\n",
+            "note": ""
+          },
+          {
+            "category": "test 11 (random)",
+            "input": "11\n",
+            "expected": "2680\n",
+            "got": "39916800\n",
+            "note": ""
+          },
+          {
+            "category": "test 12 (random)",
+            "input": "4",
+            "expected": "2\n",
+            "got": "24\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "1/12 tests pass. First failure: input '4'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "count_solutions",
+            "cyclomatic": 4,
+            "length": 14
+          },
+          {
+            "name": "main",
+            "cyclomatic": 4,
+            "length": 9
+          }
+        ],
+        "violations": [],
+        "cppcheck": []
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "functions_defined": 2,
+        "expected_min": 2,
+        "names": [
+          "count_solutions",
+          "main"
+        ],
+        "helpers_called_from_main": [
+          "count_solutions"
+        ]
+      },
+      "feedback": "2 function(s): count_solutions, main."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.1765,
+      "weight": 0.15,
+      "effective_weight": 0.15,
+      "contribution": 2.65,
+      "evidence": {
+        "cases_run": 34,
+        "passed": 6,
+        "failing_by_category": {
+          "no_solution": 2,
+          "classic": 1,
+          "largest": 2,
+          "whitespace": 3,
+          "fuzz": 20
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "no_solution",
+            "input": "2\n",
+            "expected": "0\n",
+            "got": "2\n",
+            "note": ""
+          },
+          {
+            "category": "no_solution",
+            "input": "3\n",
+            "expected": "0\n",
+            "got": "6\n",
+            "note": ""
+          },
+          {
+            "category": "classic",
+            "input": "8\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "largest",
+            "input": "12\n",
+            "expected": "14200\n",
+            "got": "(timeout)",
+            "note": ""
+          },
+          {
+            "category": "largest",
+            "input": "11\n",
+            "expected": "2680\n",
+            "got": "39916800\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "  8\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "8",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "8\r\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "8\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "10\n",
+            "expected": "724\n",
+            "got": "3628800\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "11",
+            "expected": "2680\n",
+            "got": "39916800\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2\n",
+            "expected": "0\n",
+            "got": "2\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "6\n",
+            "expected": "4\n",
+            "got": "720\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "11",
+            "expected": "2680\n",
+            "got": "39916800\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "8",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "8\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2\n",
+            "expected": "0\n",
+            "got": "2\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "12\n",
+            "expected": "14200\n",
+            "got": "(timeout)",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "8\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2",
+            "expected": "0\n",
+            "got": "2\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": " 9\n",
+            "expected": "352\n",
+            "got": "362880\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2",
+            "expected": "0\n",
+            "got": "2\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "11\n",
+            "expected": "2680\n",
+            "got": "39916800\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "9",
+            "expected": "352\n",
+            "got": "362880\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "9\n",
+            "expected": "352\n",
+            "got": "362880\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": " 11\n",
+            "expected": "2680\n",
+            "got": "39916800\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": " 8\n",
+            "expected": "92\n",
+            "got": "40320\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "5\n",
+            "expected": "10\n",
+            "got": "120\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "6/34 edge cases pass. Failing: classic x1, fuzz x20, largest x2, no_solution x2, whitespace x3."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {},
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "ASan/UBSan clean."
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.675,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 6.75,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.675,
+        "heuristic_parts": {
+          "comments": 0.25,
+          "names": 0.667,
+          "spacing": 1.0,
+          "structure": 1.0
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Few or no comments; terse variable names."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.0,
+        "most_similar_to": null,
+        "threshold": 0.85,
+        "tokens": 143,
+        "compared_files": 0,
+        "ignored_identical_resubmission": [
+          "n_queens_no_diagonals.c"
+        ],
+        "top_matches": [],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.00 (safe)"
+    }
+  ],
+  "flags": [
+    "possible_wrong_profile: output matches profile 'factorial', graded with profile/n_queens.json",
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "fuzz",
+      "input": "2",
+      "expected": "0\n",
+      "got": "2\n",
+      "note": "",
+      "why": "No placement of 2 queens on a 2 x 2 board exists, so the answer is 0 (printed 2)."
+    },
+    {
+      "category": "test 12 (random)",
+      "input": "4",
+      "expected": "2\n",
+      "got": "24\n",
+      "note": "",
+      "why": "24 = 4! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "whitespace",
+      "input": "8",
+      "expected": "92\n",
+      "got": "40320\n",
+      "note": "",
+      "why": "40320 = 8! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 10 (random)",
+      "input": "9",
+      "expected": "352\n",
+      "got": "362880\n",
+      "note": "",
+      "why": "362880 = 9! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "fuzz",
+      "input": "11",
+      "expected": "2680\n",
+      "got": "39916800\n",
+      "note": "",
+      "why": "39916800 = 11! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 05 (no_solution)",
+      "input": "2\n",
+      "expected": "0\n",
+      "got": "2\n",
+      "note": "",
+      "why": "No placement of 2 queens on a 2 x 2 board exists, so the answer is 0 (printed 2)."
+    },
+    {
+      "category": "no_solution",
+      "input": "3\n",
+      "expected": "0\n",
+      "got": "6\n",
+      "note": "",
+      "why": "No placement of 3 queens on a 3 x 3 board exists, so the answer is 0 (printed 6)."
+    },
+    {
+      "category": "test 01 (sample)",
+      "input": "4\n",
+      "expected": "2\n",
+      "got": "24\n",
+      "note": "",
+      "why": "24 = 4! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 02 (general)",
+      "input": "5\n",
+      "expected": "10\n",
+      "got": "120\n",
+      "note": "",
+      "why": "120 = 5! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 03 (general)",
+      "input": "6\n",
+      "expected": "4\n",
+      "got": "720\n",
+      "note": "",
+      "why": "720 = 6! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 06 (classic)",
+      "input": "8\n",
+      "expected": "92\n",
+      "got": "40320\n",
+      "note": "",
+      "why": "40320 = 8! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "fuzz",
+      "input": "9\n",
+      "expected": "352\n",
+      "got": "362880\n",
+      "note": "",
+      "why": "362880 = 9! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 09 (random)",
+      "input": " 2\n",
+      "expected": "0\n",
+      "got": "2\n",
+      "note": "",
+      "why": "No placement of 2 queens on a 2 x 2 board exists, so the answer is 0 (printed 2)."
+    },
+    {
+      "category": "fuzz",
+      "input": " 8\n",
+      "expected": "92\n",
+      "got": "40320\n",
+      "note": "",
+      "why": "40320 = 8! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "fuzz",
+      "input": " 9\n",
+      "expected": "352\n",
+      "got": "362880\n",
+      "note": "",
+      "why": "362880 = 9! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "fuzz",
+      "input": "10\n",
+      "expected": "724\n",
+      "got": "3628800\n",
+      "note": "",
+      "why": "3628800 = 10! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 11 (random)",
+      "input": "11\n",
+      "expected": "2680\n",
+      "got": "39916800\n",
+      "note": "",
+      "why": "39916800 = 11! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 07 (largest)",
+      "input": "12\n",
+      "expected": "14200\n",
+      "got": "(timeout)",
+      "note": "",
+      "why": "Too slow for N = 12: the search tries placements that are already attacked. Place one queen per row and skip a column as soon as its column or one of its two diagonals is taken (keep three boolean arrays: col[c], diag1[row + c], diag2[row - c + N - 1])."
+    },
+    {
+      "category": "whitespace",
+      "input": "8\r\n",
+      "expected": "92\n",
+      "got": "40320\n",
+      "note": "",
+      "why": "40320 = 8! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "test 08 (whitespace)",
+      "input": "  8\n",
+      "expected": "92\n",
+      "got": "40320\n",
+      "note": "",
+      "why": "40320 = 8! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    },
+    {
+      "category": "fuzz",
+      "input": " 11\n",
+      "expected": "2680\n",
+      "got": "39916800\n",
+      "note": "",
+      "why": "39916800 = 11! is the number of ways to put one queen in every row and column: the program never checks the diagonals (row + col and row - col)."
+    }
+  ],
+  "suggestions": [
+    "This program solves the 'factorial' problem, but it was graded with profile/n_queens.json. If that is the intended problem, re-grade with --profile factorial (or rename the file factorial.c).",
+    "few or no comments",
+    "terse variable names"
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "Cppcheck 2.13.0",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/n_queens.json: 8 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (0 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.08",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 1.00",
+    "[dispatch] logical (edge_cases) -> ok, score 0.18",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 1.00",
+    "[dispatch] readability (readability) -> ok, score 0.68",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[profile] correctness 0.08 < 0.50; output matches profile(s) factorial",
+    "[collate] grade 61.48/100",
+    "[write] n_queens_no_diagonals.json and n_queens_no_diagonals.txt"
+  ]
+}

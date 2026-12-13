@@ -1,0 +1,118 @@
+===== Grading report for n_queens_no_diagonals.c =====
+Overall grade: 61.5 / 100
+Graded with:   profile/n_queens.json
+FLAG: possible_wrong_profile: output matches profile 'factorial', graded with profile/n_queens.json
+FLAG: readability_used_heuristic_fallback
+
+Metric          Weight     Points  Note
+correctness        25%     2.1/25  1/12 tests pass. First failure: input '4'.
+syntax             10%    10.0/10  No diagnostics.
+structure          10%    10.0/10  Complexity and length within limits.
+modularity         10%    10.0/10  2 function(s): count_solutions, main.
+logical            15%     2.6/15  6/34 edge cases pass. Failing: classic x1, fuzz x20, largest x2, no_solution x2, whitespac
+memory_safety      10%    10.0/10  ASan/UBSan clean.
+readability        10%     6.8/10  Few or no comments; terse variable names.
+originality        10%    10.0/10  max similarity 0.00 (safe)
+
+--- Where you failed ---
+[fuzz]
+  INPUT:    '2'
+  EXPECTED: '0'
+  GOT:      '2'
+  WHY: No placement of 2 queens on a 2 x 2 board exists, so the answer is 0
+  (printed 2).
+[test 12 (random)]
+  INPUT:    '4'
+  EXPECTED: '2'
+  GOT:      '24'
+  WHY: 24 = 4! is the number of ways to put one queen in every row and
+  column: the program never checks the diagonals (row + col and row - col).
+[whitespace]
+  INPUT:    '8'
+  EXPECTED: '92'
+  GOT:      '40320'
+  WHY: 40320 = 8! is the number of ways to put one queen in every row and
+  column: the program never checks the diagonals (row + col and row - col).
+[test 10 (random)]
+  INPUT:    '9'
+  EXPECTED: '352'
+  GOT:      '362880'
+  WHY: 362880 = 9! is the number of ways to put one queen in every row and
+  column: the program never checks the diagonals (row + col and row - col).
+[fuzz]
+  INPUT:    '11'
+  EXPECTED: '2680'
+  GOT:      '39916800'
+  WHY: 39916800 = 11! is the number of ways to put one queen in every row
+  and column: the program never checks the diagonals (row + col and row -
+  col).
+(21 failing inputs in total; similar ones omitted, see the JSON report.)
+
+--- Suggestions to raise the grade ---
+- This program solves the 'factorial' problem, but it was graded with
+  profile/n_queens.json. If that is the intended problem, re-grade with
+  --profile factorial (or rename the file factorial.c).
+- few or no comments
+- terse variable names
+
+--- Usefulness & limitations of this evaluation ---
+Useful for:
+ 1. Large-course lab grading
+    Example: A 300-student C lab is graded unattended. For the sample
+    add.c the agent reports the failing input '2147483647 1', the expected
+    output 2147483648 and why `int` overflows, instead of a bare 'wrong
+    answer'.
+    Benefit: Consistent, reproducible grades; TAs only review the
+    borderline and flagged cases.
+ 2. Instant feedback before the deadline
+    Example: A student runs the agent on a program that mallocs a result
+    and never frees it (add_leak.c): LeakSanitizer and valgrind report the
+    leak and the input that triggers it, and the correctness metric still
+    shows 10/10.
+    Benefit: Students find memory bugs themselves, so fewer regrade
+    requests.
+ 3. Plagiarism and LLM-copy triage
+    Example: add_copy.c has renamed variables and a new comment but
+    reaches similarity 1.00 with another student's file, so the report is
+    flagged suspected_copy; solutions the local LLM writes for the same
+    task are compared as well.
+    Benefit: The instructor reviews only flagged pairs instead of every
+    submission (a flag is a lead, not proof).
+ 4. Coding-interview and hiring screens
+    Example: 500 candidate submissions for 'add two integers safely' are
+    ranked by correctness, edge-case handling and memory safety. A
+    candidate whose program never halts (add_infinite.c) gets a partial
+    report instead of blocking the batch.
+    Benefit: Fast first-round filtering where every score can be explained
+    metric by metric.
+Limits of this report:
+ 1. Passing tests does not prove correctness
+    Example: add_hardcoded.c memorises the 10 hidden tests: the
+    correctness metric gives it 20/20, yet it is wrong for almost every
+    other input. Only the separate 10% 'logical' metric exposes it, so its
+    overall grade (about 77/100) still looks like a pass.
+    Mitigation: Compare against a reference solution on corner cases and
+    seeded fuzz inputs, and weight those metrics heavily.
+ 2. Complexity is only measured on the inputs the agent generates
+    Example: add_slow_branch.c spins for billions of iterations when the
+    first number exceeds 2,000,000,000. The problem has no size parameter,
+    so the estimator always profiles the sample input '7 5' and reports
+    O(1) with full marks, even though two hidden tests time out.
+    Mitigation: Use worst-case inputs in the generator and only trust this
+    metric for problems that have a size parameter.
+ 3. Short problems cause plagiarism false positives
+    Example: add_minimal.c is the obvious six-line scanf/printf solution
+    written independently, yet its normalized tokens equal another
+    student's, so it reaches similarity 1.00, is flagged suspected_copy
+    and loses all originality points.
+    Mitigation: Require a minimum program size, let a human review every
+    flag, and prefer problems with several valid solution shapes.
+ 4. Readability scoring can be gamed
+    Example: Adding meaningless comments such as '// read' and '// print'
+    to add.c (add_noisy_comments.c) raises the heuristic readability score
+    from 0.19 to 0.56 although the single-letter names and single-function
+    layout are unchanged; the heuristic is what runs when Ollama is
+    unavailable.
+    Mitigation: Blend in an LLM review with a rubric, discard the LLM
+    verdict when the code tries to instruct the reviewer, and have a human
+    spot-check readability.

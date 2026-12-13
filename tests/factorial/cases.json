@@ -1,0 +1,88 @@
+{
+  "profile": "factorial",
+  "problem": "factorial",
+  "reference": "problems/factorial.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh factorial",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "small n: 3! = 6"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "7! = 5040"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "10! = 3628800"
+    },
+    {
+      "id": "05",
+      "category": "zero",
+      "source": "generated",
+      "note": "0! is 1 by definition"
+    },
+    {
+      "id": "06",
+      "category": "one",
+      "source": "generated",
+      "note": "1! is 1 (smallest loop)"
+    },
+    {
+      "id": "07",
+      "category": "int_limit",
+      "source": "generated",
+      "note": "12! is the largest factorial that fits a 32-bit int"
+    },
+    {
+      "id": "08",
+      "category": "int_overflow",
+      "source": "generated",
+      "note": "13! and above need a 64-bit type; 20! is the largest that fits long long"
+    },
+    {
+      "id": "09",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "leading/trailing spaces, blank lines, CRLF, no trailing newline"
+    },
+    {
+      "id": "10",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "11",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

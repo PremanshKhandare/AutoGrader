@@ -1,0 +1,88 @@
+{
+  "profile": "rod_cutting",
+  "problem": "rod_cutting_max_revenue",
+  "reference": "problems/rod_cutting.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh rod_cutting",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "cut 4 into 2 + 2 for 10"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "a rod of length 1 cannot be cut"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "three pieces of length 1 (9) beat the whole rod (8)"
+    },
+    {
+      "id": "05",
+      "category": "no_cut_best",
+      "source": "generated",
+      "note": "selling the rod uncut is the best choice"
+    },
+    {
+      "id": "06",
+      "category": "all_ones_best",
+      "source": "generated",
+      "note": "cutting into pieces of length 1 is the best choice"
+    },
+    {
+      "id": "07",
+      "category": "greedy_fails",
+      "source": "generated",
+      "note": "the best price per unit of length is not the best plan"
+    },
+    {
+      "id": "08",
+      "category": "zero_prices",
+      "source": "generated",
+      "note": "every price is 0"
+    },
+    {
+      "id": "09",
+      "category": "int_overflow",
+      "source": "generated",
+      "note": "the revenue does not fit in a 32-bit int (needs long long)"
+    },
+    {
+      "id": "10",
+      "category": "large_n",
+      "source": "generated",
+      "note": "n = 1000: recursion without memoisation runs out of time"
+    },
+    {
+      "id": "11",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "one price per line, all on one line, CRLF, no trailing newline"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

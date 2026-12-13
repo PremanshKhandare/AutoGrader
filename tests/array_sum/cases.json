@@ -1,0 +1,88 @@
+{
+  "profile": "array_sum",
+  "problem": "array_sum",
+  "reference": "problems/array_sum.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh array_sum",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "small positive values"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "mixed signs"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "a single value"
+    },
+    {
+      "id": "05",
+      "category": "single",
+      "source": "generated",
+      "note": "n = 1, including the 32-bit limits"
+    },
+    {
+      "id": "06",
+      "category": "zeros",
+      "source": "generated",
+      "note": "every value is 0"
+    },
+    {
+      "id": "07",
+      "category": "negatives",
+      "source": "generated",
+      "note": "negative values and mixed signs at the limits"
+    },
+    {
+      "id": "08",
+      "category": "int_overflow",
+      "source": "generated",
+      "note": "the sum does not fit in a 32-bit int (needs a long long accumulator)"
+    },
+    {
+      "id": "09",
+      "category": "large_n",
+      "source": "generated",
+      "note": "n larger than a typical fixed-size array"
+    },
+    {
+      "id": "10",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "one value per line, extra spaces, CRLF, no trailing newline"
+    },
+    {
+      "id": "11",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "profile": "coin_change",
+  "problem": "coin_change_min_coins",
+  "reference": "problems/coin_change.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh coin_change",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "everyday coins: 25+25+10+1+1+1"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "odd amount with even coins: impossible"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "3+3 beats the greedy 4+1+1"
+    },
+    {
+      "id": "05",
+      "category": "zero_amount",
+      "source": "generated",
+      "note": "amount 0 needs 0 coins"
+    },
+    {
+      "id": "06",
+      "category": "impossible",
+      "source": "generated",
+      "note": "no combination works: print -1"
+    },
+    {
+      "id": "07",
+      "category": "greedy_fails",
+      "source": "generated",
+      "note": "taking the largest coin first is not optimal"
+    },
+    {
+      "id": "08",
+      "category": "single_coin",
+      "source": "generated",
+      "note": "only one coin value"
+    },
+    {
+      "id": "09",
+      "category": "unsorted_coins",
+      "source": "generated",
+      "note": "coins are not given in sorted order"
+    },
+    {
+      "id": "10",
+      "category": "large_amount",
+      "source": "generated",
+      "note": "amount up to 100000: exponential recursion times out, DP does not"
+    },
+    {
+      "id": "11",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "coins on separate lines, everything on one line, extra spaces"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "profile": "knapsack",
+  "problem": "knapsack_0_1",
+  "reference": "problems/knapsack.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh knapsack",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "classic example: 20 + 30 -> 220"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "two items fit, three do not"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "pick the light, valuable items"
+    },
+    {
+      "id": "05",
+      "category": "zero_capacity",
+      "source": "generated",
+      "note": "W = 0: nothing fits"
+    },
+    {
+      "id": "06",
+      "category": "too_heavy",
+      "source": "generated",
+      "note": "every item is heavier than W"
+    },
+    {
+      "id": "07",
+      "category": "take_all",
+      "source": "generated",
+      "note": "everything fits"
+    },
+    {
+      "id": "08",
+      "category": "single_item",
+      "source": "generated",
+      "note": "one item that fits / does not fit"
+    },
+    {
+      "id": "09",
+      "category": "reuse_trap",
+      "source": "generated",
+      "note": "an item may be taken only once"
+    },
+    {
+      "id": "10",
+      "category": "large_n",
+      "source": "generated",
+      "note": "n = 100: trying every subset (2^100) times out"
+    },
+    {
+      "id": "11",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "items on one line, extra spaces, no trailing newline"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

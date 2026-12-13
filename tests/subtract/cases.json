@@ -1,0 +1,88 @@
+{
+  "profile": "subtract",
+  "problem": "subtract_two_integers",
+  "reference": "problems/subtract.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh subtract",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "positive result"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "negative result"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "subtracting a negative number"
+    },
+    {
+      "id": "05",
+      "category": "zero",
+      "source": "generated",
+      "note": "subtracting 0 / subtracting from 0"
+    },
+    {
+      "id": "06",
+      "category": "order",
+      "source": "generated",
+      "note": "a - b is not b - a"
+    },
+    {
+      "id": "07",
+      "category": "negatives",
+      "source": "generated",
+      "note": "negative operands that still fit in int"
+    },
+    {
+      "id": "08",
+      "category": "int_overflow",
+      "source": "generated",
+      "note": "the difference does not fit in a 32-bit int (needs long long)"
+    },
+    {
+      "id": "09",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "unusual spacing, tabs, CRLF, no trailing newline"
+    },
+    {
+      "id": "10",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "11",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "profile": "sort_array",
+  "problem": "sort_array",
+  "reference": "problems/sort_array.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh sort_array",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "shuffled values"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "negatives and zero"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "even count"
+    },
+    {
+      "id": "05",
+      "category": "single",
+      "source": "generated",
+      "note": "n = 1"
+    },
+    {
+      "id": "06",
+      "category": "sorted",
+      "source": "generated",
+      "note": "already sorted input"
+    },
+    {
+      "id": "07",
+      "category": "reversed",
+      "source": "generated",
+      "note": "reverse-sorted input (worst case for naive quicksort / insertion sort)"
+    },
+    {
+      "id": "08",
+      "category": "duplicates",
+      "source": "generated",
+      "note": "repeated values must all be kept"
+    },
+    {
+      "id": "09",
+      "category": "boundaries",
+      "source": "generated",
+      "note": "INT_MIN and INT_MAX together: a `return a - b;` comparator overflows"
+    },
+    {
+      "id": "10",
+      "category": "large_n",
+      "source": "generated",
+      "note": "n = 5000 (bigger than typical fixed-size arrays)"
+    },
+    {
+      "id": "11",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "one value per line, extra spaces, no trailing newline"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

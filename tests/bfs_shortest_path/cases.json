@@ -1,0 +1,88 @@
+{
+  "profile": "bfs_shortest_path",
+  "problem": "bfs_shortest_path",
+  "reference": "problems/bfs_shortest_path.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh bfs_shortest_path",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "a simple chain"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "two separate components"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "a shortcut edge 2 - 6"
+    },
+    {
+      "id": "05",
+      "category": "same_node",
+      "source": "generated",
+      "note": "s = t: distance 0"
+    },
+    {
+      "id": "06",
+      "category": "dfs_trap",
+      "source": "generated",
+      "note": "depth-first search finds a longer path first"
+    },
+    {
+      "id": "07",
+      "category": "cycle",
+      "source": "generated",
+      "note": "the graph has a cycle; nodes must be marked visited"
+    },
+    {
+      "id": "08",
+      "category": "multi_edges",
+      "source": "generated",
+      "note": "the same edge appears twice"
+    },
+    {
+      "id": "09",
+      "category": "large",
+      "source": "generated",
+      "note": "20000 / 50000 nodes: needs adjacency lists, not a matrix"
+    },
+    {
+      "id": "10",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "everything on one line, extra spaces, CRLF"
+    },
+    {
+      "id": "11",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "profile": "divide",
+  "problem": "integer_division",
+  "reference": "problems/divide.py",
+  "settings": {
+    "count": 12,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh divide",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "exact division"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "remainder is dropped"
+    },
+    {
+      "id": "04",
+      "category": "general",
+      "source": "generated",
+      "note": "negative dividend"
+    },
+    {
+      "id": "05",
+      "category": "general",
+      "source": "generated",
+      "note": "negative divisor"
+    },
+    {
+      "id": "06",
+      "category": "exact",
+      "source": "generated",
+      "note": "the division has no remainder"
+    },
+    {
+      "id": "07",
+      "category": "truncation",
+      "source": "generated",
+      "note": "negative operands: C truncates toward zero (-7 / 2 = -3)"
+    },
+    {
+      "id": "08",
+      "category": "smaller_dividend",
+      "source": "generated",
+      "note": "|a| < |b|, so the quotient is 0"
+    },
+    {
+      "id": "09",
+      "category": "one",
+      "source": "generated",
+      "note": "dividing by 1 or -1 at the 32-bit limits"
+    },
+    {
+      "id": "10",
+      "category": "int_overflow",
+      "source": "generated",
+      "note": "INT_MIN / -1 does not fit in an int (crashes with SIGFPE on x86)"
+    },
+    {
+      "id": "11",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "unusual spacing, tabs, CRLF, no trailing newline"
+    },
+    {
+      "id": "12",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

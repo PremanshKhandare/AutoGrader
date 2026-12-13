@@ -1,0 +1,581 @@
+{
+  "submission": "sort_array_bad_comparator.c",
+  "profile": "profile/sort_array.json",
+  "rules_hash": "sha256:f7bdddd20a5881c8bbce13ccf519f74568625349bf3526149889e4c84e38eb96",
+  "grade": 84.21,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 0,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.9167,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 18.33,
+      "evidence": {
+        "tests_passed": 11,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 09 (boundaries)",
+            "input": "4\n2147483647 -2147483648 0 -1\n",
+            "expected": "-2147483648 -1 0 2147483647\n",
+            "got": "2147483647 -2147483648 -1 0\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "11/12 tests pass. First failure: input '4\\n2147483647 -2147483648 0 -1'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "compare_ints",
+            "cyclomatic": 1,
+            "length": 3
+          },
+          {
+            "name": "main",
+            "cyclomatic": 8,
+            "length": 24
+          }
+        ],
+        "violations": [],
+        "cppcheck": []
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 0.7,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 7.0,
+      "evidence": {
+        "functions_defined": 2,
+        "expected_min": 2,
+        "names": [
+          "compare_ints",
+          "main"
+        ],
+        "helpers_called_from_main": []
+      },
+      "feedback": "Only 2 function(s) defined (expected at least 2)."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.5526,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 5.53,
+      "evidence": {
+        "cases_run": 38,
+        "passed": 21,
+        "failing_by_category": {
+          "boundaries": 2,
+          "fuzz": 15
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "boundaries",
+            "input": "4\n2147483647 -2147483648 0 -1\n",
+            "expected": "-2147483648 -1 0 2147483647\n",
+            "got": "2147483647 -2147483648 -1 0\n",
+            "note": ""
+          },
+          {
+            "category": "boundaries",
+            "input": "3\n-2147483648 2147483647 -2147483648\n",
+            "expected": "-2147483648 -2147483648 2147483647\n",
+            "got": "2147483647 -2147483648 -2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "29\n0 923 -929 -829 -1 -937 -968 276 -51 1 731 2147483647 -489 -2147483648 -860 -818 -906 139 -1 -273 342 -72 362 -2147483648 -1 2147483647 -658 -2147483648 -846\n",
+            "expected": "-2147483648 -2147483648 -2147483648 -968 -937 -929 -906 -860 -846 -829 -818 -658 -489 -273 -72 -51 -1 -1 -1 0 1 139 276 342 362 731 923 2147483647 2147483647\n",
+            "got": "2147483647 -2147483648 -2147483648 -968 -937 -929 -906 -860 -846 -829 -818 -658 -273 -72 -51 -1 -1 -1 0 1 139 276 342 362 731 923 2147483647 -2147483648 -489\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "36\n-945 578 -2147483648 -1 -148 651 -1 955 595 -916 565 -301 -42 603 782 805 502 668 -437 1 575 -2147483648 2147483647 672 312 -779 658 188 -449 736 474 611 -856 1 -1 -551\n",
+            "expected": "-2147483648 -2147483648 -945 -916 -856 -779 -551 -449 -437 -301 -148 -42 -1 -1 -1 1 1 188 312 474 502 565 575 578 595 603 611 651 658 668 672 736 782 805 955 2147483647\n",
+            "got": "-2147483648 -945 -916 -856 -779 -551 -449 -437 -301 -148 -42 -1 -1 -1 1 1 188 312 474 502 565 575 578 595 603 611 651 658 668 672 736 782 805 955 2147483647 -2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "33\n623 432 -375 -865 754 2147483647 -793 443 -59 676 906 54 -138 197 -877 94 856 124 -716 -2147483648 -704 -858 -650 0 552 875 -114 -336 685 917 966 294 -136\n",
+            "expected": "-2147483648 -877 -865 -858 -793 -716 -704 -650 -375 -336 -138 -136 -114 -59 0 54 94 124 197 294 432 443 552 623 676 685 754 856 875 906 917 966 2147483647\n",
+            "got": "-877 -865 -858 -793 -704 -650 -375 -336 -138 -136 -114 -59 0 54 94 124 197 294 432 443 552 623 676 685 754 856 875 906 917 966 2147483647 -2147483648 -716\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "32\n383 -714 275 -702 718 -664 545 584 717 450 159 227 -917 904 721 815 -2147483648 1 -595 924 575 9 -939 -836 -127 -698 546 419 -939 -270 -151 309\n",
+            "expected": "-2147483648 -939 -939 -917 -836 -714 -702 -698 -664 -595 -270 -151 -127 1 9 159 227 275 309 383 419 450 545 546 575 584 717 718 721 815 904 924\n",
+            "got": "-939 -939 -917 -836 -714 -702 -698 -664 -595 -270 -151 -127 1 9 159 227 275 309 383 419 450 545 546 575 584 717 718 721 815 904 924 -2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "40\n-711 -729 -479 -899 228 224 -410 594 -416 -1 -456 -2147483648 1 215 -624 -257 -442 316 865 -994 113 -511 -441 488 937 666 85 226 695 -89 645 266 -2147483648 708 -783 -1 -2147483648 -1 430 2147483647\n",
+            "expected": "-2147483648 -2147483648 -2147483648 -994 -899 -783 -729 -711 -624 -511 -479 -456 -442 -441 -416 -410 -257 -89 -1 -1 -1 1 85 113 215 224 226 228 266 316 430 488 594 645 666 695 708 865 937 2147483647\n",
+            "got": "-2147483648 -994 -899 -729 -711 -624 -511 -479 -456 -442 -441 -416 -410 -257 -89 -1 1 85 113 215 224 226 228 266 316 488 594 645 666 695 865 937 -2147483648 -2147483648 -783 -1 -1 430 708 2147483647\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "25\n80 -1 -2147483648 231 2147483647 -34 -354 621 -95 -864 -681 700 -439 2147483647 -589 -701 -299 265 -997 -291 313 133 -1 -516 -978\n",
+            "expected": "-2147483648 -997 -978 -864 -701 -681 -589 -516 -439 -354 -299 -291 -95 -34 -1 -1 80 133 231 265 313 621 700 2147483647 2147483647\n",
+            "got": "2147483647 -997 -978 -864 -701 -681 -589 -516 -439 -354 -299 -291 -95 -1 80 133 231 265 313 621 700 2147483647 -2147483648 -34 -1\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "27\n-137 873 61 201 598 -8 209 -1 -748 -74 554 -142 -117 961 754 -852 476 -651 -530 49 -740 27 -2147483648 -1 -964 -158 -938\n",
+            "expected": "-2147483648 -964 -938 -852 -748 -740 -651 -530 -158 -142 -137 -117 -74 -8 -1 -1 27 49 61 201 209 476 554 598 754 873 961\n",
+            "got": "-964 -938 -852 -748 -740 -651 -530 -158 -142 -137 -117 -74 -8 -1 -1 27 49 61 201 209 476 554 598 754 873 961 -2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "37\n167 80 -923 -164 73 -782 59 203 97 60 0 50 0 -324 708 -464 577 -2147483648 251 -278 -2147483648 650 435 886 -454 379 679 184 -934 318 111 -565 1 589 -861 -1 -293\n",
+            "expected": "-2147483648 -2147483648 -934 -923 -861 -782 -565 -464 -454 -324 -293 -278 -164 -1 0 0 1 50 59 60 73 80 97 111 167 184 203 251 318 379 435 577 589 650 679 708 886\n",
+            "got": "-934 -923 -861 -782 -565 -464 -454 -324 -293 -278 -164 -1 0 0 1 50 59 60 73 80 97 111 167 184 203 251 318 379 435 577 589 650 679 708 886 -2147483648 -2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "40\n671 585 2147483647 0 -315 -273 -937 2147483647 525 0 -676 -1 11 30 537 -263 -139 -607 278 -531 -650 435 -714 364 179 167 -708 953 358 655 -363 -657 295 515 -465 774 -1 598 -983 -596\n",
+            "expected": "-983 -937 -714 -708 -676 -657 -650 -607 -596 -531 -465 -363 -315 -273 -263 -139 -1 -1 0 0 11 30 167 179 278 295 358 364 435 515 525 537 585 598 655 671 774 953 2147483647 2147483647\n",
+            "got": "-983 -937 -714 -708 -676 -657 -650 -607 -596 -531 -465 -363 -273 -263 -139 -1 -1 0 11 30 167 179 278 295 358 364 435 515 525 537 585 598 655 671 774 953 2147483647 2147483647 -315 0\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "40\n-26 994 807 643 894 -213 916 330 961 262 -601 982 -175 -254 -204 -164 -474 960 -70 -589 918 -873 -70 295 596 -515 894 905 -480 137 -358 -747 659 686 -639 -467 -78 -2147483648 4 415\n",
+            "expected": "-2147483648 -873 -747 -639 -601 -589 -515 -480 -474 -467 -358 -254 -213 -204 -175 -164 -78 -70 -70 -26 4 137 262 295 330 415 596 643 659 686 807 894 894 905 916 918 960 961 982 994\n",
+            "got": "-873 -747 -639 -601 -589 -515 -480 -474 -467 -358 -254 -213 -204 -175 -164 -78 -70 -70 -26 4 137 262 295 330 415 596 643 659 686 807 894 894 905 916 918 960 961 982 994 -2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "8\n1 -1 797 -834 -579 2147483647 857 404\n",
+            "expected": "-834 -579 -1 1 404 797 857 2147483647\n",
+            "got": "-834 -1 1 404 797 857 2147483647 -579\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "34\n605 193 -1 798 329 0 379 207 -754 36 936 -390 302 -2147483648 374 -132 307 -66 812 772 486 -442 2147483647 312 0 502 -2147483648 221 -136 -820 -519 -921 -805 -571\n",
+            "expected": "-2147483648 -2147483648 -921 -820 -805 -754 -571 -519 -442 -390 -136 -132 -66 -1 0 0 36 193 207 221 302 307 312 329 374 379 486 502 605 772 798 812 936 2147483647\n",
+            "got": "-921 -820 -805 -754 -571 -519 -390 -136 -132 -66 -1 0 0 36 193 207 221 302 307 312 329 374 379 486 502 605 772 798 812 936 2147483647 -2147483648 -2147483648 -442\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "39\n-214 -947 -708 -308 -2147483648 -836 2147483647 -587 -187 875 503 204 -309 2147483647 -92 -90 888 46 757 946 357 970 -414 762 4 -42 -785 0 751 750 -68 206 -818 129 -21 -91 -793 -888 -573\n",
+            "expected": "-2147483648 -947 -888 -836 -818 -793 -785 -708 -587 -573 -414 -309 -308 -214 -187 -92 -91 -90 -68 -42 -21 0 4 46 129 204 206 357 503 750 751 757 762 875 888 946 970 2147483647 2147483647\n",
+            "got": "2147483647 -2147483648 -947 -888 -836 -818 -793 -785 -708 -587 -573 -414 -308 -214 -187 -92 -91 -90 -68 -42 -21 0 4 46 129 204 206 357 503 750 751 757 762 875 888 946 970 2147483647 -309\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "6\n2147483647 468 -805 440 217 112\n",
+            "expected": "-805 112 217 440 468 2147483647\n",
+            "got": "112 217 440 2147483647 -805 468\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "9\n332 -256 52 -12 2147483647 -130 0 -390 64\n",
+            "expected": "-390 -256 -130 -12 0 52 64 332 2147483647\n",
+            "got": "2147483647 -390 -256 -130 -12 0 52 64 332\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "21/38 edge cases pass. Failing: boundaries x2, fuzz x15."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(n log n)",
+        "estimated": "O(n)",
+        "sizes": [
+          500,
+          2000,
+          8000
+        ],
+        "instruction_counts": [
+          1043524,
+          3903921,
+          15732429
+        ],
+        "note": ""
+      },
+      "feedback": "Estimated O(n) (required O(n log n))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 0.66,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 6.6,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {
+          "UBSan: signed integer overflow": {
+            "input": "4\n2147483647 -2147483648 0 -1\n",
+            "category": "test 09",
+            "message": "sort_array_bad_comparator.c:6:31: runtime error: signed integer overflow: 2147483647 - -2147483648 cannot be represented in type 'int'"
+          }
+        },
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "UBSan: signed integer overflow (input '4\\n2147483647 -2147483648 0 -1')"
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.675,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 6.75,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.675,
+        "heuristic_parts": {
+          "comments": 0.25,
+          "names": 0.667,
+          "spacing": 1.0,
+          "structure": 1.0
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Few or no comments; terse variable names."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.7541,
+        "most_similar_to": "submissions/sort_array/sort_array_bubble.c",
+        "threshold": 0.85,
+        "tokens": 193,
+        "compared_files": 1,
+        "ignored_identical_resubmission": [],
+        "top_matches": [
+          [
+            0.7541,
+            "submissions/sort_array/sort_array_bubble.c"
+          ]
+        ],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.75 (safe)"
+    }
+  ],
+  "flags": [
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "test 09 (boundaries)",
+      "input": "4\n2147483647 -2147483648 0 -1\n",
+      "expected": "-2147483648 -1 0 2147483647\n",
+      "got": "2147483647 -2147483648 -1 0\n",
+      "note": "sort_array_bad_comparator.c:6:31: runtime error: signed integer overflow: 2147483647 - -2147483648 cannot be represented in type 'int'",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "6\n2147483647 468 -805 440 217 112\n",
+      "expected": "-805 112 217 440 468 2147483647\n",
+      "got": "112 217 440 2147483647 -805 468\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "boundaries",
+      "input": "3\n-2147483648 2147483647 -2147483648\n",
+      "expected": "-2147483648 -2147483648 2147483647\n",
+      "got": "2147483647 -2147483648 -2147483648\n",
+      "note": "",
+      "why": "The values are in descending order; the problem asks for ascending order."
+    },
+    {
+      "category": "fuzz",
+      "input": "8\n1 -1 797 -834 -579 2147483647 857 404\n",
+      "expected": "-834 -579 -1 1 404 797 857 2147483647\n",
+      "got": "-834 -1 1 404 797 857 2147483647 -579\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "9\n332 -256 52 -12 2147483647 -130 0 -390 64\n",
+      "expected": "-390 -256 -130 -12 0 52 64 332 2147483647\n",
+      "got": "2147483647 -390 -256 -130 -12 0 52 64 332\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "27\n-137 873 61 201 598 -8 209 -1 -748 -74 554 -142 -117 961 754 -852 476 -651 -530 49 -740 27 -2147483648 -1 -964 -158 -938\n",
+      "expected": "-2147483648 -964 -938 -852 -748 -740 -651 -530 -158 -142 -137 -117 -74 -8 -1 -1 27 49 61 201 209 476 554 598 754 873 961\n",
+      "got": "-964 -938 -852 -748 -740 -651 -530 -158 -142 -137 -117 -74 -8 -1 -1 27 49 61 201 209 476 554 598 754 873 961 -2147483648\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "25\n80 -1 -2147483648 231 2147483647 -34 -354 621 -95 -864 -681 700 -439 2147483647 -589 -701 -299 265 -997 -291 313 133 -1 -516 -978\n",
+      "expected": "-2147483648 -997 -978 -864 -701 -681 -589 -516 -439 -354 -299 -291 -95 -34 -1 -1 80 133 231 265 313 621 700 2147483647 2147483647\n",
+      "got": "2147483647 -997 -978 -864 -701 -681 -589 -516 -439 -354 -299 -291 -95 -1 80 133 231 265 313 621 700 2147483647 -2147483648 -34 -1\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "32\n383 -714 275 -702 718 -664 545 584 717 450 159 227 -917 904 721 815 -2147483648 1 -595 924 575 9 -939 -836 -127 -698 546 419 -939 -270 -151 309\n",
+      "expected": "-2147483648 -939 -939 -917 -836 -714 -702 -698 -664 -595 -270 -151 -127 1 9 159 227 275 309 383 419 450 545 546 575 584 717 718 721 815 904 924\n",
+      "got": "-939 -939 -917 -836 -714 -702 -698 -664 -595 -270 -151 -127 1 9 159 227 275 309 383 419 450 545 546 575 584 717 718 721 815 904 924 -2147483648\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "33\n623 432 -375 -865 754 2147483647 -793 443 -59 676 906 54 -138 197 -877 94 856 124 -716 -2147483648 -704 -858 -650 0 552 875 -114 -336 685 917 966 294 -136\n",
+      "expected": "-2147483648 -877 -865 -858 -793 -716 -704 -650 -375 -336 -138 -136 -114 -59 0 54 94 124 197 294 432 443 552 623 676 685 754 856 875 906 917 966 2147483647\n",
+      "got": "-877 -865 -858 -793 -704 -650 -375 -336 -138 -136 -114 -59 0 54 94 124 197 294 432 443 552 623 676 685 754 856 875 906 917 966 2147483647 -2147483648 -716\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "29\n0 923 -929 -829 -1 -937 -968 276 -51 1 731 2147483647 -489 -2147483648 -860 -818 -906 139 -1 -273 342 -72 362 -2147483648 -1 2147483647 -658 -2147483648 -846\n",
+      "expected": "-2147483648 -2147483648 -2147483648 -968 -937 -929 -906 -860 -846 -829 -818 -658 -489 -273 -72 -51 -1 -1 -1 0 1 139 276 342 362 731 923 2147483647 2147483647\n",
+      "got": "2147483647 -2147483648 -2147483648 -968 -937 -929 -906 -860 -846 -829 -818 -658 -273 -72 -51 -1 -1 -1 0 1 139 276 342 362 731 923 2147483647 -2147483648 -489\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "37\n167 80 -923 -164 73 -782 59 203 97 60 0 50 0 -324 708 -464 577 -2147483648 251 -278 -2147483648 650 435 886 -454 379 679 184 -934 318 111 -565 1 589 -861 -1 -293\n",
+      "expected": "-2147483648 -2147483648 -934 -923 -861 -782 -565 -464 -454 -324 -293 -278 -164 -1 0 0 1 50 59 60 73 80 97 111 167 184 203 251 318 379 435 577 589 650 679 708 886\n",
+      "got": "-934 -923 -861 -782 -565 -464 -454 -324 -293 -278 -164 -1 0 0 1 50 59 60 73 80 97 111 167 184 203 251 318 379 435 577 589 650 679 708 886 -2147483648 -2147483648\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "34\n605 193 -1 798 329 0 379 207 -754 36 936 -390 302 -2147483648 374 -132 307 -66 812 772 486 -442 2147483647 312 0 502 -2147483648 221 -136 -820 -519 -921 -805 -571\n",
+      "expected": "-2147483648 -2147483648 -921 -820 -805 -754 -571 -519 -442 -390 -136 -132 -66 -1 0 0 36 193 207 221 302 307 312 329 374 379 486 502 605 772 798 812 936 2147483647\n",
+      "got": "-921 -820 -805 -754 -571 -519 -390 -136 -132 -66 -1 0 0 36 193 207 221 302 307 312 329 374 379 486 502 605 772 798 812 936 2147483647 -2147483648 -2147483648 -442\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "36\n-945 578 -2147483648 -1 -148 651 -1 955 595 -916 565 -301 -42 603 782 805 502 668 -437 1 575 -2147483648 2147483647 672 312 -779 658 188 -449 736 474 611 -856 1 -1 -551\n",
+      "expected": "-2147483648 -2147483648 -945 -916 -856 -779 -551 -449 -437 -301 -148 -42 -1 -1 -1 1 1 188 312 474 502 565 575 578 595 603 611 651 658 668 672 736 782 805 955 2147483647\n",
+      "got": "-2147483648 -945 -916 -856 -779 -551 -449 -437 -301 -148 -42 -1 -1 -1 1 1 188 312 474 502 565 575 578 595 603 611 651 658 668 672 736 782 805 955 2147483647 -2147483648\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "40\n-26 994 807 643 894 -213 916 330 961 262 -601 982 -175 -254 -204 -164 -474 960 -70 -589 918 -873 -70 295 596 -515 894 905 -480 137 -358 -747 659 686 -639 -467 -78 -2147483648 4 415\n",
+      "expected": "-2147483648 -873 -747 -639 -601 -589 -515 -480 -474 -467 -358 -254 -213 -204 -175 -164 -78 -70 -70 -26 4 137 262 295 330 415 596 643 659 686 807 894 894 905 916 918 960 961 982 994\n",
+      "got": "-873 -747 -639 -601 -589 -515 -480 -474 -467 -358 -254 -213 -204 -175 -164 -78 -70 -70 -26 4 137 262 295 330 415 596 643 659 686 807 894 894 905 916 918 960 961 982 994 -2147483648\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "40\n671 585 2147483647 0 -315 -273 -937 2147483647 525 0 -676 -1 11 30 537 -263 -139 -607 278 -531 -650 435 -714 364 179 167 -708 953 358 655 -363 -657 295 515 -465 774 -1 598 -983 -596\n",
+      "expected": "-983 -937 -714 -708 -676 -657 -650 -607 -596 -531 -465 -363 -315 -273 -263 -139 -1 -1 0 0 11 30 167 179 278 295 358 364 435 515 525 537 585 598 655 671 774 953 2147483647 2147483647\n",
+      "got": "-983 -937 -714 -708 -676 -657 -650 -607 -596 -531 -465 -363 -273 -263 -139 -1 -1 0 11 30 167 179 278 295 358 364 435 515 525 537 585 598 655 671 774 953 2147483647 2147483647 -315 0\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "39\n-214 -947 -708 -308 -2147483648 -836 2147483647 -587 -187 875 503 204 -309 2147483647 -92 -90 888 46 757 946 357 970 -414 762 4 -42 -785 0 751 750 -68 206 -818 129 -21 -91 -793 -888 -573\n",
+      "expected": "-2147483648 -947 -888 -836 -818 -793 -785 -708 -587 -573 -414 -309 -308 -214 -187 -92 -91 -90 -68 -42 -21 0 4 46 129 204 206 357 503 750 751 757 762 875 888 946 970 2147483647 2147483647\n",
+      "got": "2147483647 -2147483648 -947 -888 -836 -818 -793 -785 -708 -587 -573 -414 -308 -214 -187 -92 -91 -90 -68 -42 -21 0 4 46 129 204 206 357 503 750 751 757 762 875 888 946 970 2147483647 -309\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    },
+    {
+      "category": "fuzz",
+      "input": "40\n-711 -729 -479 -899 228 224 -410 594 -416 -1 -456 -2147483648 1 215 -624 -257 -442 316 865 -994 113 -511 -441 488 937 666 85 226 695 -89 645 266 -2147483648 708 -783 -1 -2147483648 -1 430 2147483647\n",
+      "expected": "-2147483648 -2147483648 -2147483648 -994 -899 -783 -729 -711 -624 -511 -479 -456 -442 -441 -416 -410 -257 -89 -1 -1 -1 1 85 113 215 224 226 228 266 316 430 488 594 645 666 695 708 865 937 2147483647\n",
+      "got": "-2147483648 -994 -899 -729 -711 -624 -511 -479 -456 -442 -441 -416 -410 -257 -89 -1 1 85 113 215 224 226 228 266 316 488 594 645 666 695 865 937 -2147483648 -2147483648 -783 -1 -1 430 708 2147483647\n",
+      "note": "",
+      "why": "Every value is there but the order is wrong around the very large / very small values. A comparator `return a - b;` overflows for INT_MIN and INT_MAX: return `(a > b) - (a < b)` instead."
+    }
+  ],
+  "suggestions": [
+    "Extract the core logic into a helper, e.g. `long long add(long long a, long long b)`, and call it from main.",
+    "Fix the sanitizer findings; recompile with -fsanitize=address,undefined to reproduce.",
+    "few or no comments",
+    "terse variable names"
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "Cppcheck 2.13.0",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/sort_array.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (0 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.92",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 0.70",
+    "[dispatch] logical (edge_cases) -> ok, score 0.55",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 0.66",
+    "[dispatch] readability (readability) -> ok, score 0.68",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[collate] grade 84.21/100",
+    "[write] sort_array_bad_comparator.json and sort_array_bad_comparator.txt"
+  ]
+}

@@ -1,0 +1,936 @@
+{
+  "submission": "multiply_adds.c",
+  "profile": "profile/multiply.json",
+  "rules_hash": "sha256:cbce68ead413247d9b4ed92d6e736b1a8103e4ffa0940aebb7722b01ed3cec35",
+  "grade": 70.37,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 0,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.0833,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 1.67,
+      "evidence": {
+        "tests_passed": 1,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 01 (sample)",
+            "input": "6 7\n",
+            "expected": "42\n",
+            "got": "13\n",
+            "note": ""
+          },
+          {
+            "category": "test 02 (general)",
+            "input": "3 4\n",
+            "expected": "12\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "test 03 (general)",
+            "input": "-5 6\n",
+            "expected": "-30\n",
+            "got": "1\n",
+            "note": ""
+          },
+          {
+            "category": "test 04 (general)",
+            "input": "-8 -9\n",
+            "expected": "72\n",
+            "got": "-17\n",
+            "note": ""
+          },
+          {
+            "category": "test 05 (general)",
+            "input": "123 1000\n",
+            "expected": "123000\n",
+            "got": "1123\n",
+            "note": ""
+          },
+          {
+            "category": "test 07 (identity)",
+            "input": "1 2147483647\n",
+            "expected": "2147483647\n",
+            "got": "2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "test 08 (negatives)",
+            "input": "-1 -1\n",
+            "expected": "1\n",
+            "got": "-2\n",
+            "note": ""
+          },
+          {
+            "category": "test 09 (boundaries)",
+            "input": "46340 46340\n",
+            "expected": "2147395600\n",
+            "got": "92680\n",
+            "note": ""
+          },
+          {
+            "category": "test 10 (int_overflow)",
+            "input": "65536 65536\n",
+            "expected": "4294967296\n",
+            "got": "131072\n",
+            "note": ""
+          },
+          {
+            "category": "test 11 (whitespace)",
+            "input": "3   4\n",
+            "expected": "12\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "test 12 (random)",
+            "input": "65536 1945408073\n",
+            "expected": "127494263472128\n",
+            "got": "1945473609\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "1/12 tests pass. First failure: input '6 7'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "combine",
+            "cyclomatic": 1,
+            "length": 3
+          },
+          {
+            "name": "main",
+            "cyclomatic": 2,
+            "length": 10
+          }
+        ],
+        "violations": [],
+        "cppcheck": "not installed"
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "functions_defined": 2,
+        "expected_min": 2,
+        "names": [
+          "combine",
+          "main"
+        ],
+        "helpers_called_from_main": [
+          "combine"
+        ]
+      },
+      "feedback": "2 function(s): combine, main."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.0204,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 0.2,
+      "evidence": {
+        "cases_run": 49,
+        "passed": 1,
+        "failing_by_category": {
+          "zero": 2,
+          "identity": 3,
+          "negatives": 3,
+          "boundaries": 3,
+          "int_overflow": 6,
+          "whitespace": 6,
+          "fuzz": 25
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "zero",
+            "input": "0 12345\n",
+            "expected": "0\n",
+            "got": "12345\n",
+            "note": ""
+          },
+          {
+            "category": "zero",
+            "input": "-99 0\n",
+            "expected": "0\n",
+            "got": "-99\n",
+            "note": ""
+          },
+          {
+            "category": "identity",
+            "input": "1 2147483647\n",
+            "expected": "2147483647\n",
+            "got": "2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "identity",
+            "input": "-1 5\n",
+            "expected": "-5\n",
+            "got": "4\n",
+            "note": ""
+          },
+          {
+            "category": "identity",
+            "input": "1 -2147483648\n",
+            "expected": "-2147483648\n",
+            "got": "-2147483647\n",
+            "note": ""
+          },
+          {
+            "category": "negatives",
+            "input": "-1 -1\n",
+            "expected": "1\n",
+            "got": "-2\n",
+            "note": ""
+          },
+          {
+            "category": "negatives",
+            "input": "-7 3\n",
+            "expected": "-21\n",
+            "got": "-4\n",
+            "note": ""
+          },
+          {
+            "category": "negatives",
+            "input": "3 -7\n",
+            "expected": "-21\n",
+            "got": "-4\n",
+            "note": ""
+          },
+          {
+            "category": "boundaries",
+            "input": "46340 46340\n",
+            "expected": "2147395600\n",
+            "got": "92680\n",
+            "note": ""
+          },
+          {
+            "category": "boundaries",
+            "input": "-46340 46341\n",
+            "expected": "-2147441940\n",
+            "got": "1\n",
+            "note": ""
+          },
+          {
+            "category": "boundaries",
+            "input": "2147483647 1\n",
+            "expected": "2147483647\n",
+            "got": "2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "65536 65536\n",
+            "expected": "4294967296\n",
+            "got": "131072\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "46341 46341\n",
+            "expected": "2147488281\n",
+            "got": "92682\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "2147483647 2\n",
+            "expected": "4294967294\n",
+            "got": "2147483649\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "-2147483648 -1\n",
+            "expected": "2147483648\n",
+            "got": "-2147483649\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "-2147483648 -2147483648\n",
+            "expected": "4611686018427387904\n",
+            "got": "-4294967296\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "2147483647 2147483647\n",
+            "expected": "4611686014132420609\n",
+            "got": "4294967294\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "3   4\n",
+            "expected": "12\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "\t3 \t 4\n",
+            "expected": "12\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "3 4",
+            "expected": "12\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "  3 4  \n",
+            "expected": "12\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "3 4\r\n",
+            "expected": "12\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "3\n4\n",
+            "expected": "12\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-254551521 -65536\n",
+            "expected": "16682288480256\n",
+            "got": "-254617057\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1 46340\n",
+            "expected": "46340\n",
+            "got": "46341\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "0 -2079449552\n",
+            "expected": "0\n",
+            "got": "-2079449552\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-156560267 1\n",
+            "expected": "-156560267\n",
+            "got": "-156560266\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "13244343 -1074480244\n",
+            "expected": "-14230784898259692\n",
+            "got": "-1061235901\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1770880053 1\n",
+            "expected": "1770880053\n",
+            "got": "1770880054\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-906 65536\n",
+            "expected": "-59375616\n",
+            "got": "64630\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 -273\n",
+            "expected": "586263035904\n",
+            "got": "-2147483921\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2147483647 85\n",
+            "expected": "182536109995\n",
+            "got": "2147483732\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1844309046 454\n",
+            "expected": "-837316306884\n",
+            "got": "-1844308592\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-228 1\n",
+            "expected": "-228\n",
+            "got": "-227\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-665 2147483647\n",
+            "expected": "-1428076625255\n",
+            "got": "2147482982\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "46340 -835831967\n",
+            "expected": "-38732453350780\n",
+            "got": "-835785627\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 -1974805695\n",
+            "expected": "4240862937989775360\n",
+            "got": "-4122289343\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 1434043593\n",
+            "expected": "-3079585166486667264\n",
+            "got": "-713440055\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "46341 -17795104\n",
+            "expected": "-824642914464\n",
+            "got": "-17748763\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-42 603\n",
+            "expected": "-25326\n",
+            "got": "561\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1417462232 -266837568\n",
+            "expected": "378232174718731776\n",
+            "got": "-1684299800\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1 575\n",
+            "expected": "-575\n",
+            "got": "574\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "65536 -46341\n",
+            "expected": "-3037003776\n",
+            "got": "19195\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "672 605775226\n",
+            "expected": "407080951872\n",
+            "got": "605775898\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "439 1990269842\n",
+            "expected": "873728460638\n",
+            "got": "1990270281\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "931 -1\n",
+            "expected": "-931\n",
+            "got": "930\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1232611928 -1810362648\n",
+            "expected": "-2231474593930465344\n",
+            "got": "-577750720\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-2147483648 1415716292\n",
+            "expected": "-3040227587277193216\n",
+            "got": "-731767356\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "1/49 edge cases pass. Failing: boundaries x3, fuzz x25, identity x3, int_overflow x6, negatives x3, whitespace x6, zero x2."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(1)",
+        "estimated": "O(1)",
+        "sizes": [
+          1,
+          10,
+          100
+        ],
+        "instruction_counts": [
+          122892,
+          122892,
+          122892
+        ],
+        "note": "This problem has no size parameter (every size gives the same input), so only O(1) can be shown."
+      },
+      "feedback": "Estimated O(1) (required O(1))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {},
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "ASan/UBSan clean."
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.85,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 8.5,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.85,
+        "heuristic_parts": {
+          "comments": 0.5,
+          "names": 1.0,
+          "spacing": 1.0,
+          "structure": 1.0
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Looks readable."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.4167,
+        "most_similar_to": "submissions/multiply/other_multiply.c",
+        "threshold": 0.85,
+        "tokens": 74,
+        "compared_files": 2,
+        "ignored_identical_resubmission": [],
+        "top_matches": [
+          [
+            0.4167,
+            "submissions/multiply/other_multiply.c"
+          ],
+          [
+            0.3333,
+            "submissions/multiply/multiply.c"
+          ]
+        ],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.42 (safe)"
+    }
+  ],
+  "flags": [
+    "possible_wrong_profile: output matches profile 'add', graded with profile/multiply.json",
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "whitespace",
+      "input": "3 4",
+      "expected": "12\n",
+      "got": "7\n",
+      "note": "",
+      "why": "The program printed 7, which is 3 + 4: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "whitespace",
+      "input": "3\n4\n",
+      "expected": "12\n",
+      "got": "7\n",
+      "note": "",
+      "why": "The program printed 7, which is 3 + 4: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "test 02 (general)",
+      "input": "3 4\n",
+      "expected": "12\n",
+      "got": "7\n",
+      "note": "",
+      "why": "The program printed 7, which is 3 + 4: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "test 01 (sample)",
+      "input": "6 7\n",
+      "expected": "42\n",
+      "got": "13\n",
+      "note": "",
+      "why": "The program printed 13, which is 6 + 7: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "identity",
+      "input": "-1 5\n",
+      "expected": "-5\n",
+      "got": "4\n",
+      "note": "",
+      "why": "The program printed 4, which is -1 + 5: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "test 03 (general)",
+      "input": "-5 6\n",
+      "expected": "-30\n",
+      "got": "1\n",
+      "note": "",
+      "why": "The program printed 1, which is -5 + 6: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "negatives",
+      "input": "-7 3\n",
+      "expected": "-21\n",
+      "got": "-4\n",
+      "note": "",
+      "why": "The program printed -4, which is -7 + 3: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "negatives",
+      "input": "3 -7\n",
+      "expected": "-21\n",
+      "got": "-4\n",
+      "note": "",
+      "why": "The program printed -4, which is 3 + -7: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "whitespace",
+      "input": "3 4\r\n",
+      "expected": "12\n",
+      "got": "7\n",
+      "note": "",
+      "why": "The program printed 7, which is 3 + 4: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "test 08 (negatives)",
+      "input": "-1 -1\n",
+      "expected": "1\n",
+      "got": "-2\n",
+      "note": "",
+      "why": "The program printed -2, which is -1 + -1: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "test 04 (general)",
+      "input": "-8 -9\n",
+      "expected": "72\n",
+      "got": "-17\n",
+      "note": "",
+      "why": "The program printed -17, which is -8 + -9: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "zero",
+      "input": "-99 0\n",
+      "expected": "0\n",
+      "got": "-99\n",
+      "note": "",
+      "why": "The program printed -99, which is -99 + 0: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "test 11 (whitespace)",
+      "input": "3   4\n",
+      "expected": "12\n",
+      "got": "7\n",
+      "note": "",
+      "why": "The program printed 7, which is 3 + 4: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "whitespace",
+      "input": "\t3 \t 4\n",
+      "expected": "12\n",
+      "got": "7\n",
+      "note": "",
+      "why": "The program printed 7, which is 3 + 4: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "fuzz",
+      "input": "-1 575\n",
+      "expected": "-575\n",
+      "got": "574\n",
+      "note": "",
+      "why": "The program printed 574, which is -1 + 575: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "fuzz",
+      "input": "-228 1\n",
+      "expected": "-228\n",
+      "got": "-227\n",
+      "note": "",
+      "why": "The program printed -227, which is -228 + 1: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "fuzz",
+      "input": "931 -1\n",
+      "expected": "-931\n",
+      "got": "930\n",
+      "note": "",
+      "why": "The program printed 930, which is 931 + -1: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "whitespace",
+      "input": "  3 4  \n",
+      "expected": "12\n",
+      "got": "7\n",
+      "note": "",
+      "why": "The program printed 7, which is 3 + 4: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "fuzz",
+      "input": "-42 603\n",
+      "expected": "-25326\n",
+      "got": "561\n",
+      "note": "",
+      "why": "The program printed 561, which is -42 + 603: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "zero",
+      "input": "0 12345\n",
+      "expected": "0\n",
+      "got": "12345\n",
+      "note": "",
+      "why": "The program printed 12345, which is 0 + 12345: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "fuzz",
+      "input": "1 46340\n",
+      "expected": "46340\n",
+      "got": "46341\n",
+      "note": "",
+      "why": "The program printed 46341, which is 1 + 46340: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "test 05 (general)",
+      "input": "123 1000\n",
+      "expected": "123000\n",
+      "got": "1123\n",
+      "note": "",
+      "why": "The program printed 1123, which is 123 + 1000: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "fuzz",
+      "input": "-906 65536\n",
+      "expected": "-59375616\n",
+      "got": "64630\n",
+      "note": "",
+      "why": "The program printed 64630, which is -906 + 65536: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "test 09 (boundaries)",
+      "input": "46340 46340\n",
+      "expected": "2147395600\n",
+      "got": "92680\n",
+      "note": "",
+      "why": "The program printed 92680, which is 46340 + 46340: it adds instead of multiplying (wrong operator, or the file was graded with the wrong problem profile)."
+    },
+    {
+      "category": "int_overflow",
+      "input": "46341 46341\n",
+      "expected": "2147488281\n",
+      "got": "92682\n",
+      "note": "",
+      "why": "46341 * 46341 = 2147488281 does not fit in a 32-bit int. Multiply in 64 bits: `(long long)a * b`, or read both numbers into `long long`. Note that `long long p = a * b;` still multiplies in `int` and overflows first."
+    }
+  ],
+  "suggestions": [
+    "This program solves the 'add' problem, but it was graded with profile/multiply.json. If that is the intended problem, re-grade with --profile add (or rename the file add.c)."
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "not installed (skipped)",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/multiply.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (0 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.08",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 1.00",
+    "[dispatch] logical (edge_cases) -> ok, score 0.02",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 1.00",
+    "[dispatch] readability (readability) -> ok, score 0.85",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[profile] correctness 0.08 < 0.50; output matches profile(s) add",
+    "[collate] grade 70.37/100",
+    "[write] multiply_adds.json and multiply_adds.txt"
+  ]
+}

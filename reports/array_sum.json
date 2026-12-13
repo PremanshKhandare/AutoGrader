@@ -1,0 +1,474 @@
+{
+  "submission": "array_sum.c",
+  "profile": "profile/array_sum.json",
+  "rules_hash": "sha256:d46eaa2b2d53cc1f722ecee3ccfcdc4faba8f87cb4a52e85ba899eb9527cf8eb",
+  "grade": 79.09,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 2,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.9167,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 18.33,
+      "evidence": {
+        "tests_passed": 11,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 08 (int_overflow)",
+            "input": "2\n2147483647 1\n",
+            "expected": "2147483648\n",
+            "got": "-2147483648\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "11/12 tests pass. First failure: input '2\\n2147483647 1'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "main",
+            "cyclomatic": 2,
+            "length": 7
+          }
+        ],
+        "violations": [],
+        "cppcheck": "not installed"
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 0.5,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 5.0,
+      "evidence": {
+        "functions_defined": 1,
+        "expected_min": 2,
+        "names": [
+          "main"
+        ],
+        "helpers_called_from_main": []
+      },
+      "feedback": "Only 1 function(s) defined (expected at least 2)."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.7561,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 7.56,
+      "evidence": {
+        "cases_run": 41,
+        "passed": 31,
+        "failing_by_category": {
+          "int_overflow": 3,
+          "fuzz": 7
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "int_overflow",
+            "input": "2\n2147483647 1\n",
+            "expected": "2147483648\n",
+            "got": "-2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "3\n2147483647 2147483647 2147483647\n",
+            "expected": "6442450941\n",
+            "got": "2147483645\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "2\n-2147483648 -1\n",
+            "expected": "-2147483649\n",
+            "got": "2147483647\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "25\n-984290 -2147483648 0 -1 0 -966781 307115 -27870 1 772824 2147483647 -476073 -2147483648 -856200 -813503 -903604 166923 -1 -255010 374644 -49177 395469 -2147483648 -1 2147483647\n",
+            "expected": "-2150799185\n",
+            "got": "2144168111\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "19\n-268332 -392555 438764 180386 -383896 67788 -414822 -2147483648 -2147483648 -326686 -821834 235704 -749146 -460717 825724 0 -907569 397961 -1\n",
+            "expected": "-4297546527\n",
+            "got": "-2579231\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "17\n-175497 -315274 -2147483648 279617 -63962 0 599915 -143536 266768 -341164 1 970525 612959 33446 -937424 -831855 -105781\n",
+            "expected": "-2147634910\n",
+            "got": "2147332386\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "30\n19534 364803 0 -252138 -129680 0 1 269099 532277 1 -465796 -896172 258030 253593 -395167 632438 -401745 -1 -442160 -2147483648 1 244796 -614336 -239038 -427691 347805 1 139924 -498723 -1\n",
+            "expected": "-2149183993\n",
+            "got": "2145783303\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "27\n496778 -203703 -501945 745666 714347 -52191 430831 0 50809 1 -628671 941385 24446 -295660 -440005 636049 803168 -415370 -648710 2147483647 1 -440795 710860 177317 -173584 -578296 -693446\n",
+            "expected": "2148142929\n",
+            "got": "-2146824367\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "30\n-2147483648 -996120 -273791 344548 -2147483648 -1 -504221 -976784 41845 977706 222430 587644 208341 182004 -16733 -957660 188619 2147483647 592247 2147483647 2147483647 -134677 1 913679 -227272 568119 685436 2147483647 -1 -939669\n",
+            "expected": "4295452982\n",
+            "got": "485686\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "30\n372569 317934 914234 0 318981 47954 -109160 -1 823281 0 539456 880102 106187 -920284 -143701 99584 0 85395 232369 124242 -2147483648 0 75568 0 -307204 749036 -450376 615225 -2147483648 281899\n",
+            "expected": "-4290314006\n",
+            "got": "4653290\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "31/41 edge cases pass. Failing: fuzz x7, int_overflow x3."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(n)",
+        "estimated": "O(n)",
+        "sizes": [
+          100,
+          1000,
+          10000
+        ],
+        "instruction_counts": [
+          197001,
+          864719,
+          7558474
+        ],
+        "note": ""
+      },
+      "feedback": "Estimated O(n) (required O(n))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 0.66,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 6.6,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {
+          "UBSan: signed integer overflow": {
+            "input": "2\n2147483647 1\n",
+            "category": "test 08",
+            "message": "array_sum.c:5:37: runtime error: signed integer overflow: 1 + 2147483647 cannot be represented in type 'int'"
+          }
+        },
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "UBSan: signed integer overflow (input '2\\n2147483647 1')"
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.16,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 1.6,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.16,
+        "heuristic_parts": {
+          "comments": 0.0,
+          "names": 0.0,
+          "spacing": 0.5,
+          "structure": 0.3
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Few or no comments; terse variable names; cramped formatting; everything in main()."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.3889,
+        "most_similar_to": "submissions/array_sum/other_array_sum.c",
+        "threshold": 0.85,
+        "tokens": 62,
+        "compared_files": 1,
+        "ignored_identical_resubmission": [
+          "array_sum.c"
+        ],
+        "top_matches": [
+          [
+            0.3889,
+            "submissions/array_sum/other_array_sum.c"
+          ]
+        ],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.39 (safe)"
+    }
+  ],
+  "flags": [
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "test 08 (int_overflow)",
+      "input": "2\n2147483647 1\n",
+      "expected": "2147483648\n",
+      "got": "-2147483648\n",
+      "note": "array_sum.c:5:37: runtime error: signed integer overflow: 1 + 2147483647 cannot be represented in type 'int'",
+      "why": "The sum 2147483648 does not fit in a 32-bit int, and the program printed the wrapped value -2147483648: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "int_overflow",
+      "input": "2\n-2147483648 -1\n",
+      "expected": "-2147483649\n",
+      "got": "2147483647\n",
+      "note": "",
+      "why": "The sum -2147483649 does not fit in a 32-bit int, and the program printed the wrapped value 2147483647: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "int_overflow",
+      "input": "3\n2147483647 2147483647 2147483647\n",
+      "expected": "6442450941\n",
+      "got": "2147483645\n",
+      "note": "",
+      "why": "The sum 6442450941 does not fit in a 32-bit int, and the program printed the wrapped value 2147483645: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "fuzz",
+      "input": "17\n-175497 -315274 -2147483648 279617 -63962 0 599915 -143536 266768 -341164 1 970525 612959 33446 -937424 -831855 -105781\n",
+      "expected": "-2147634910\n",
+      "got": "2147332386\n",
+      "note": "",
+      "why": "The sum -2147634910 does not fit in a 32-bit int, and the program printed the wrapped value 2147332386: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "fuzz",
+      "input": "19\n-268332 -392555 438764 180386 -383896 67788 -414822 -2147483648 -2147483648 -326686 -821834 235704 -749146 -460717 825724 0 -907569 397961 -1\n",
+      "expected": "-4297546527\n",
+      "got": "-2579231\n",
+      "note": "",
+      "why": "The sum -4297546527 does not fit in a 32-bit int, and the program printed the wrapped value -2579231: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "fuzz",
+      "input": "25\n-984290 -2147483648 0 -1 0 -966781 307115 -27870 1 772824 2147483647 -476073 -2147483648 -856200 -813503 -903604 166923 -1 -255010 374644 -49177 395469 -2147483648 -1 2147483647\n",
+      "expected": "-2150799185\n",
+      "got": "2144168111\n",
+      "note": "",
+      "why": "The sum -2150799185 does not fit in a 32-bit int, and the program printed the wrapped value 2144168111: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "fuzz",
+      "input": "27\n496778 -203703 -501945 745666 714347 -52191 430831 0 50809 1 -628671 941385 24446 -295660 -440005 636049 803168 -415370 -648710 2147483647 1 -440795 710860 177317 -173584 -578296 -693446\n",
+      "expected": "2148142929\n",
+      "got": "-2146824367\n",
+      "note": "",
+      "why": "The sum 2148142929 does not fit in a 32-bit int, and the program printed the wrapped value -2146824367: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "fuzz",
+      "input": "30\n19534 364803 0 -252138 -129680 0 1 269099 532277 1 -465796 -896172 258030 253593 -395167 632438 -401745 -1 -442160 -2147483648 1 244796 -614336 -239038 -427691 347805 1 139924 -498723 -1\n",
+      "expected": "-2149183993\n",
+      "got": "2145783303\n",
+      "note": "",
+      "why": "The sum -2149183993 does not fit in a 32-bit int, and the program printed the wrapped value 2145783303: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "fuzz",
+      "input": "30\n372569 317934 914234 0 318981 47954 -109160 -1 823281 0 539456 880102 106187 -920284 -143701 99584 0 85395 232369 124242 -2147483648 0 75568 0 -307204 749036 -450376 615225 -2147483648 281899\n",
+      "expected": "-4290314006\n",
+      "got": "4653290\n",
+      "note": "",
+      "why": "The sum -4290314006 does not fit in a 32-bit int, and the program printed the wrapped value 4653290: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    },
+    {
+      "category": "fuzz",
+      "input": "30\n-2147483648 -996120 -273791 344548 -2147483648 -1 -504221 -976784 41845 977706 222430 587644 208341 182004 -16733 -957660 188619 2147483647 592247 2147483647 2147483647 -134677 1 913679 -227272 568119 685436 2147483647 -1 -939669\n",
+      "expected": "4295452982\n",
+      "got": "485686\n",
+      "note": "",
+      "why": "The sum 4295452982 does not fit in a 32-bit int, and the program printed the wrapped value 485686: the running total overflowed. Use a `long long` accumulator and print it with %lld."
+    }
+  ],
+  "suggestions": [
+    "Extract the core logic into a helper, e.g. `long long add(long long a, long long b)`, and call it from main.",
+    "Fix the sanitizer findings; recompile with -fsanitize=address,undefined to reproduce.",
+    "few or no comments",
+    "terse variable names",
+    "cramped formatting",
+    "everything in main()"
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "not installed (skipped)",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/array_sum.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (2 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.92",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 0.50",
+    "[dispatch] logical (edge_cases) -> ok, score 0.76",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 0.66",
+    "[dispatch] readability (readability) -> ok, score 0.16",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[collate] grade 79.09/100",
+    "[write] array_sum.json and array_sum.txt"
+  ]
+}

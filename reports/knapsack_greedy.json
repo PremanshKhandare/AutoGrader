@@ -1,0 +1,406 @@
+{
+  "submission": "knapsack_greedy.c",
+  "profile": "profile/knapsack.json",
+  "rules_hash": "sha256:c13384bc994880d455d61c19a64a6e11a12ceee2aa8bcb1ff4409db6a4a3a2d5",
+  "grade": 87.57,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 0,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.75,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 15.0,
+      "evidence": {
+        "tests_passed": 9,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 01 (sample)",
+            "input": "4 7\n1 1\n3 4\n4 5\n5 7\n",
+            "expected": "9\n",
+            "got": "8\n",
+            "note": ""
+          },
+          {
+            "category": "test 02 (general)",
+            "input": "3 50\n10 60\n20 100\n30 120\n",
+            "expected": "220\n",
+            "got": "160\n",
+            "note": ""
+          },
+          {
+            "category": "test 12 (random)",
+            "input": "2 20\n17 65\n4 28\n",
+            "expected": "65\n",
+            "got": "28\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "9/12 tests pass. First failure: input '4 7\\n1 1\\n3 4\\n4 5\\n5 7'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "by_ratio",
+            "cyclomatic": 1,
+            "length": 5
+          },
+          {
+            "name": "main",
+            "cyclomatic": 8,
+            "length": 24
+          }
+        ],
+        "violations": [],
+        "cppcheck": []
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 0.7,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 7.0,
+      "evidence": {
+        "functions_defined": 2,
+        "expected_min": 2,
+        "names": [
+          "by_ratio",
+          "main"
+        ],
+        "helpers_called_from_main": []
+      },
+      "feedback": "Only 2 function(s) defined (expected at least 2)."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.8974,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 8.97,
+      "evidence": {
+        "cases_run": 39,
+        "passed": 35,
+        "failing_by_category": {
+          "greedy_fails": 2,
+          "fuzz": 2
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "greedy_fails",
+            "input": "3 50\n10 60\n20 100\n30 120\n",
+            "expected": "220\n",
+            "got": "160\n",
+            "note": ""
+          },
+          {
+            "category": "greedy_fails",
+            "input": "3 10\n6 30\n5 20\n5 20\n",
+            "expected": "40\n",
+            "got": "30\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "12 20\n10 58\n3 74\n9 9\n14 25\n4 50\n7 90\n15 64\n8 46\n7 65\n14 22\n19 26\n10 7\n",
+            "expected": "229\n",
+            "got": "214\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "5 17\n14 51\n19 35\n17 14\n13 35\n7 38\n",
+            "expected": "51\n",
+            "got": "38\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "35/39 edge cases pass. Failing: fuzz x2, greedy_fails x2."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(n)",
+        "estimated": "O(log n)",
+        "sizes": [
+          25,
+          50,
+          100
+        ],
+        "instruction_counts": [
+          161627,
+          202045,
+          285670
+        ],
+        "note": ""
+      },
+      "feedback": "Estimated O(log n) (required O(n))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {},
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "ASan/UBSan clean."
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.6597,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 6.6,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.6597,
+        "heuristic_parts": {
+          "comments": 0.25,
+          "names": 0.636,
+          "spacing": 0.969,
+          "structure": 1.0
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Few or no comments; terse variable names."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.0,
+        "most_similar_to": null,
+        "threshold": 0.85,
+        "tokens": 258,
+        "compared_files": 0,
+        "ignored_identical_resubmission": [
+          "knapsack_greedy.c"
+        ],
+        "top_matches": [],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.00 (safe)"
+    }
+  ],
+  "flags": [
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "test 12 (random)",
+      "input": "2 20\n17 65\n4 28\n",
+      "expected": "65\n",
+      "got": "28\n",
+      "note": "",
+      "why": "The program printed 28, the result of taking items by best value/weight ratio. Greedy is not optimal for 0/1 knapsack; the best value is 65. Use dynamic programming."
+    },
+    {
+      "category": "greedy_fails",
+      "input": "3 10\n6 30\n5 20\n5 20\n",
+      "expected": "40\n",
+      "got": "30\n",
+      "note": "",
+      "why": "The program printed 30, the result of taking items by best value/weight ratio. Greedy is not optimal for 0/1 knapsack; the best value is 40. Use dynamic programming."
+    },
+    {
+      "category": "test 01 (sample)",
+      "input": "4 7\n1 1\n3 4\n4 5\n5 7\n",
+      "expected": "9\n",
+      "got": "8\n",
+      "note": "",
+      "why": "The program printed 8, the result of taking items by best value/weight ratio. Greedy is not optimal for 0/1 knapsack; the best value is 9. Use dynamic programming."
+    },
+    {
+      "category": "test 02 (general)",
+      "input": "3 50\n10 60\n20 100\n30 120\n",
+      "expected": "220\n",
+      "got": "160\n",
+      "note": "",
+      "why": "The program printed 160, the result of taking items by best value/weight ratio. Greedy is not optimal for 0/1 knapsack; the best value is 220. Use dynamic programming."
+    },
+    {
+      "category": "fuzz",
+      "input": "5 17\n14 51\n19 35\n17 14\n13 35\n7 38\n",
+      "expected": "51\n",
+      "got": "38\n",
+      "note": "",
+      "why": "The program printed 38, the result of taking items by best value/weight ratio. Greedy is not optimal for 0/1 knapsack; the best value is 51. Use dynamic programming."
+    },
+    {
+      "category": "fuzz",
+      "input": "12 20\n10 58\n3 74\n9 9\n14 25\n4 50\n7 90\n15 64\n8 46\n7 65\n14 22\n19 26\n10 7\n",
+      "expected": "229\n",
+      "got": "214\n",
+      "note": "",
+      "why": "The program printed 214, the result of taking items by best value/weight ratio. Greedy is not optimal for 0/1 knapsack; the best value is 229. Use dynamic programming."
+    }
+  ],
+  "suggestions": [
+    "Extract the core logic into a helper, e.g. `long long add(long long a, long long b)`, and call it from main.",
+    "few or no comments",
+    "terse variable names"
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "Cppcheck 2.13.0",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/knapsack.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (0 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.75",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 0.70",
+    "[dispatch] logical (edge_cases) -> ok, score 0.90",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 1.00",
+    "[dispatch] readability (readability) -> ok, score 0.66",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[collate] grade 87.57/100",
+    "[write] knapsack_greedy.json and knapsack_greedy.txt"
+  ]
+}

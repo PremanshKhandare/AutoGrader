@@ -1,0 +1,76 @@
+{
+  "profile": "permutations",
+  "problem": "print_all_permutations",
+  "reference": "problems/permutations.py",
+  "settings": {
+    "count": 10,
+    "per_category": 1,
+    "categories": [],
+    "seed": 2026,
+    "llm_cases": 0,
+    "auto": true
+  },
+  "note": "NN.in / NN.out are the test files; this file only labels them. Edit an .in by hand, then run: python testgen.py refresh permutations",
+  "cases": [
+    {
+      "id": "01",
+      "category": "sample",
+      "source": "generated",
+      "note": "sample input from the problem statement"
+    },
+    {
+      "id": "02",
+      "category": "general",
+      "source": "generated",
+      "note": "n = 4: 24 lines"
+    },
+    {
+      "id": "03",
+      "category": "general",
+      "source": "generated",
+      "note": "n = 5: 120 lines"
+    },
+    {
+      "id": "04",
+      "category": "one",
+      "source": "generated",
+      "note": "n = 1: a single line '1'"
+    },
+    {
+      "id": "05",
+      "category": "small",
+      "source": "generated",
+      "note": "n = 2"
+    },
+    {
+      "id": "06",
+      "category": "largest",
+      "source": "generated",
+      "note": "n = 6: 720 lines"
+    },
+    {
+      "id": "07",
+      "category": "whitespace",
+      "source": "generated",
+      "note": "leading spaces, CRLF, no trailing newline"
+    },
+    {
+      "id": "08",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "09",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    },
+    {
+      "id": "10",
+      "category": "random",
+      "source": "generated",
+      "note": "seeded random input (seed 2026)"
+    }
+  ]
+}

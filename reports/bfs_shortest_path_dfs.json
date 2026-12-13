@@ -1,0 +1,399 @@
+{
+  "submission": "bfs_shortest_path_dfs.c",
+  "profile": "profile/bfs_shortest_path.json",
+  "rules_hash": "sha256:dec084642e5cce730dada0f8f02d05ec3c79ec778276c873096a601bc7d597cc",
+  "grade": 89.15,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 0,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.8333,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 16.67,
+      "evidence": {
+        "tests_passed": 10,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 04 (general)",
+            "input": "6 7\n1 2\n1 3\n2 4\n3 4\n4 5\n5 6\n2 6\n1 6\n",
+            "expected": "2\n",
+            "got": "4\n",
+            "note": ""
+          },
+          {
+            "category": "test 12 (random)",
+            "input": "6 11\n3 4\n6 5\n6 1\n6 3\n1 5\n5 3\n3 4\n2 5\n3 1\n6 3\n3 4\n4 1\n",
+            "expected": "2\n",
+            "got": "3\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "10/12 tests pass. First failure: input '6 7\\n1 2\\n1 3\\n2 4\\n3 4\\n4 5\\n5 6\\n2 6\\n1 6'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 0.75,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 7.5,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "add_edge",
+            "cyclomatic": 1,
+            "length": 5
+          },
+          {
+            "name": "dfs",
+            "cyclomatic": 5,
+            "length": 15
+          },
+          {
+            "name": "main",
+            "cyclomatic": 10,
+            "length": 31
+          }
+        ],
+        "violations": [
+          "main(): cyclomatic 10 (max 8), length 31 (max 40)"
+        ],
+        "cppcheck": []
+      },
+      "feedback": "main(): cyclomatic 10 (max 8), length 31 (max 40)"
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "functions_defined": 3,
+        "expected_min": 2,
+        "names": [
+          "add_edge",
+          "dfs",
+          "main"
+        ],
+        "helpers_called_from_main": [
+          "add_edge",
+          "dfs"
+        ]
+      },
+      "feedback": "3 function(s): add_edge, dfs, main."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.9189,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 9.19,
+      "evidence": {
+        "cases_run": 37,
+        "passed": 34,
+        "failing_by_category": {
+          "fuzz": 3
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "fuzz",
+            "input": "9 15\n1 8\n3 8\n9 8\n5 9\n2 3\n7 9\n2 9\n8 7\n5 4\n6 2\n3 5\n3 6\n8 2\n2 7\n4 1\n5 1\n",
+            "expected": "2\n",
+            "got": "6\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "4 12\n3 1\n1 2\n4 2\n4 3\n4 1\n4 3\n4 1\n3 4\n3 4\n3 1\n2 3\n4 3\n4 1\n",
+            "expected": "1\n",
+            "got": "3\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "10 14\n6 2\n9 7\n10 3\n2 8\n8 2\n9 10\n3 5\n4 2\n6 7\n5 9\n6 7\n9 4\n10 8\n8 6\n8 9\n",
+            "expected": "2\n",
+            "got": "3\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "34/37 edge cases pass. Failing: fuzz x3."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(n)",
+        "estimated": "O(n)",
+        "sizes": [
+          1000,
+          4000,
+          16000
+        ],
+        "instruction_counts": [
+          2930349,
+          12300592,
+          50581831
+        ],
+        "note": ""
+      },
+      "feedback": "Estimated O(n) (required O(n))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {},
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "ASan/UBSan clean."
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.5795,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 5.79,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.5795,
+        "heuristic_parts": {
+          "comments": 0.143,
+          "names": 0.462,
+          "spacing": 0.991,
+          "structure": 1.0
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Few or no comments; terse variable names."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.381,
+        "most_similar_to": "submissions/bfs_shortest_path/bfs_shortest_path_matrix.c",
+        "threshold": 0.85,
+        "tokens": 418,
+        "compared_files": 1,
+        "ignored_identical_resubmission": [
+          "bfs_shortest_path_dfs.c"
+        ],
+        "top_matches": [
+          [
+            0.381,
+            "submissions/bfs_shortest_path/bfs_shortest_path_matrix.c"
+          ]
+        ],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.38 (safe)"
+    }
+  ],
+  "flags": [
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "test 04 (general)",
+      "input": "6 7\n1 2\n1 3\n2 4\n3 4\n4 5\n5 6\n2 6\n1 6\n",
+      "expected": "2\n",
+      "got": "4\n",
+      "note": "",
+      "why": "The program found a path with 4 edges, but the shortest has 2. Depth-first search does not give shortest paths: use breadth-first search (a queue) and mark a node visited when it is put in the queue."
+    },
+    {
+      "category": "test 12 (random)",
+      "input": "6 11\n3 4\n6 5\n6 1\n6 3\n1 5\n5 3\n3 4\n2 5\n3 1\n6 3\n3 4\n4 1\n",
+      "expected": "2\n",
+      "got": "3\n",
+      "note": "",
+      "why": "The program found a path with 3 edges, but the shortest has 2. Depth-first search does not give shortest paths: use breadth-first search (a queue) and mark a node visited when it is put in the queue."
+    },
+    {
+      "category": "fuzz",
+      "input": "4 12\n3 1\n1 2\n4 2\n4 3\n4 1\n4 3\n4 1\n3 4\n3 4\n3 1\n2 3\n4 3\n4 1\n",
+      "expected": "1\n",
+      "got": "3\n",
+      "note": "",
+      "why": "The program found a path with 3 edges, but the shortest has 1. Depth-first search does not give shortest paths: use breadth-first search (a queue) and mark a node visited when it is put in the queue."
+    },
+    {
+      "category": "fuzz",
+      "input": "10 14\n6 2\n9 7\n10 3\n2 8\n8 2\n9 10\n3 5\n4 2\n6 7\n5 9\n6 7\n9 4\n10 8\n8 6\n8 9\n",
+      "expected": "2\n",
+      "got": "3\n",
+      "note": "",
+      "why": "The program found a path with 3 edges, but the shortest has 2. Depth-first search does not give shortest paths: use breadth-first search (a queue) and mark a node visited when it is put in the queue."
+    },
+    {
+      "category": "fuzz",
+      "input": "9 15\n1 8\n3 8\n9 8\n5 9\n2 3\n7 9\n2 9\n8 7\n5 4\n6 2\n3 5\n3 6\n8 2\n2 7\n4 1\n5 1\n",
+      "expected": "2\n",
+      "got": "6\n",
+      "note": "",
+      "why": "The program found a path with 6 edges, but the shortest has 2. Depth-first search does not give shortest paths: use breadth-first search (a queue) and mark a node visited when it is put in the queue."
+    }
+  ],
+  "suggestions": [
+    "Split long or branchy functions into smaller helpers.",
+    "few or no comments",
+    "terse variable names"
+  ],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "Cppcheck 2.13.0",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/bfs_shortest_path.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (0 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.83",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 0.75",
+    "[dispatch] modularity (modularity) -> ok, score 1.00",
+    "[dispatch] logical (edge_cases) -> ok, score 0.92",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 1.00",
+    "[dispatch] readability (readability) -> ok, score 0.58",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[collate] grade 89.15/100",
+    "[write] bfs_shortest_path_dfs.json and bfs_shortest_path_dfs.txt"
+  ]
+}

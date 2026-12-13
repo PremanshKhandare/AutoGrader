@@ -1,0 +1,872 @@
+{
+  "submission": "subtract_swapped.c",
+  "profile": "profile/subtract.json",
+  "rules_hash": "sha256:91bfb645cce99becb4cb554e0b183e534c2a5d527a19502428234c48e3330580",
+  "grade": 72.3,
+  "partial": false,
+  "first_pass": {
+    "compiled": true,
+    "compile_warnings": 0,
+    "smoke_ok": true,
+    "smoke_status": "ok",
+    "suspected_infinite_loop": false,
+    "static_sanity": {
+      "has_main": true,
+      "has_reader": true,
+      "has_writer": true,
+      "has_return_in_main": true
+    }
+  },
+  "metrics": [
+    {
+      "name": "correctness",
+      "analyzer": "correctness",
+      "status": "ok",
+      "score": 0.1667,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "contribution": 3.33,
+      "evidence": {
+        "tests_passed": 2,
+        "tests_total": 12,
+        "failing": [
+          {
+            "category": "test 01 (sample)",
+            "input": "10 3\n",
+            "expected": "7\n",
+            "got": "-7\n",
+            "note": ""
+          },
+          {
+            "category": "test 02 (general)",
+            "input": "20 8\n",
+            "expected": "12\n",
+            "got": "-12\n",
+            "note": ""
+          },
+          {
+            "category": "test 03 (general)",
+            "input": "3 10\n",
+            "expected": "-7\n",
+            "got": "7\n",
+            "note": ""
+          },
+          {
+            "category": "test 04 (general)",
+            "input": "-4 -9\n",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "test 06 (order)",
+            "input": "1 100\n",
+            "expected": "-99\n",
+            "got": "99\n",
+            "note": ""
+          },
+          {
+            "category": "test 08 (int_overflow)",
+            "input": "0 -2147483648\n",
+            "expected": "2147483648\n",
+            "got": "-2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "test 09 (whitespace)",
+            "input": "9   4\n",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "test 10 (random)",
+            "input": "-2147483648 1945408073\n",
+            "expected": "-4092891721\n",
+            "got": "4092891721\n",
+            "note": ""
+          },
+          {
+            "category": "test 11 (random)",
+            "input": "-252995062 0\n",
+            "expected": "-252995062\n",
+            "got": "252995062\n",
+            "note": ""
+          },
+          {
+            "category": "test 12 (random)",
+            "input": "0 795333729\n",
+            "expected": "-795333729\n",
+            "got": "795333729\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "2/12 tests pass. First failure: input '10 3'."
+    },
+    {
+      "name": "syntax",
+      "analyzer": "compiler_warnings",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-Wall -Wextra -Werror -std=c11",
+        "compiled": true,
+        "compile_error": false,
+        "diagnostics": []
+      },
+      "feedback": "No diagnostics."
+    },
+    {
+      "name": "structure",
+      "analyzer": "static_analysis",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "engine": "lizard",
+        "functions": [
+          {
+            "name": "difference",
+            "cyclomatic": 1,
+            "length": 3
+          },
+          {
+            "name": "main",
+            "cyclomatic": 2,
+            "length": 10
+          }
+        ],
+        "violations": [],
+        "cppcheck": []
+      },
+      "feedback": "Complexity and length within limits."
+    },
+    {
+      "name": "modularity",
+      "analyzer": "modularity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "functions_defined": 2,
+        "expected_min": 2,
+        "names": [
+          "difference",
+          "main"
+        ],
+        "helpers_called_from_main": [
+          "difference"
+        ]
+      },
+      "feedback": "2 function(s): difference, main."
+    },
+    {
+      "name": "logical",
+      "analyzer": "edge_cases",
+      "status": "ok",
+      "score": 0.0465,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 0.47,
+      "evidence": {
+        "cases_run": 43,
+        "passed": 2,
+        "failing_by_category": {
+          "zero": 2,
+          "order": 2,
+          "negatives": 2,
+          "int_overflow": 4,
+          "whitespace": 6,
+          "fuzz": 25
+        },
+        "llm_cases": {
+          "requested": 6,
+          "proposed": 0,
+          "valid": 0,
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)"
+        },
+        "llm_cases_run": 0,
+        "llm_cases_passed": 0,
+        "unknown_categories": [],
+        "failing": [
+          {
+            "category": "zero",
+            "input": "5 0\n",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "zero",
+            "input": "0 5\n",
+            "expected": "-5\n",
+            "got": "5\n",
+            "note": ""
+          },
+          {
+            "category": "order",
+            "input": "1 100\n",
+            "expected": "-99\n",
+            "got": "99\n",
+            "note": ""
+          },
+          {
+            "category": "order",
+            "input": "100 1\n",
+            "expected": "99\n",
+            "got": "-99\n",
+            "note": ""
+          },
+          {
+            "category": "negatives",
+            "input": "-1 2147483647\n",
+            "expected": "-2147483648\n",
+            "got": "2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "negatives",
+            "input": "-2147483647 1\n",
+            "expected": "-2147483648\n",
+            "got": "2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "0 -2147483648\n",
+            "expected": "2147483648\n",
+            "got": "-2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "-2147483648 1\n",
+            "expected": "-2147483649\n",
+            "got": "2147483649\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "2147483647 -1\n",
+            "expected": "2147483648\n",
+            "got": "-2147483648\n",
+            "note": ""
+          },
+          {
+            "category": "int_overflow",
+            "input": "-2147483648 2147483647\n",
+            "expected": "-4294967295\n",
+            "got": "4294967295\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "9   4\n",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "\t9 \t 4\n",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "9 4",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "  9 4  \n",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "9 4\r\n",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "whitespace",
+            "input": "9\n4\n",
+            "expected": "5\n",
+            "got": "-5\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-254551521 -2147483648\n",
+            "expected": "1892932127\n",
+            "got": "-1892932127\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "0 -1\n",
+            "expected": "1\n",
+            "got": "-1\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "0 -2079449552\n",
+            "expected": "2079449552\n",
+            "got": "-2079449552\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-156560267 0\n",
+            "expected": "-156560267\n",
+            "got": "156560267\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "13244343 -1074480244\n",
+            "expected": "1087724587\n",
+            "got": "-1087724587\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1770880053 0\n",
+            "expected": "1770880053\n",
+            "got": "-1770880053\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1950064101 -848560753\n",
+            "expected": "-1101503348\n",
+            "got": "1101503348\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1003071390 -1288351801\n",
+            "expected": "285280411\n",
+            "got": "-285280411\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "710437201 -1844309046\n",
+            "expected": "2554746247\n",
+            "got": "-2554746247\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "902000321 -1429741094\n",
+            "expected": "2331741415\n",
+            "got": "-2331741415\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2147483647 -2147483648\n",
+            "expected": "4294967295\n",
+            "got": "-4294967295\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "0 1163850118\n",
+            "expected": "-1163850118\n",
+            "got": "1163850118\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-835831967 -1\n",
+            "expected": "-835831966\n",
+            "got": "835831966\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1974805695 -1\n",
+            "expected": "-1974805694\n",
+            "got": "1974805694\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1434043593 2147483647\n",
+            "expected": "-713440054\n",
+            "got": "713440054\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-17795104 -136927184\n",
+            "expected": "119132080\n",
+            "got": "-119132080\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "2147483647 -1417462232\n",
+            "expected": "3564945879\n",
+            "got": "-3564945879\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-266837568 1\n",
+            "expected": "-266837569\n",
+            "got": "266837569\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1155614089 1462738637\n",
+            "expected": "-307124548\n",
+            "got": "307124548\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1325370558 1\n",
+            "expected": "-1325370559\n",
+            "got": "1325370559\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1902681695 1232611928\n",
+            "expected": "670069767\n",
+            "got": "-670069767\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-1810362648 -1\n",
+            "expected": "-1810362647\n",
+            "got": "1810362647\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1415716292 2140631333\n",
+            "expected": "-724915041\n",
+            "got": "724915041\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "-168215969 1531184685\n",
+            "expected": "-1699400654\n",
+            "got": "1699400654\n",
+            "note": ""
+          },
+          {
+            "category": "fuzz",
+            "input": "1930610996 1\n",
+            "expected": "1930610995\n",
+            "got": "-1930610995\n",
+            "note": ""
+          }
+        ]
+      },
+      "feedback": "2/43 edge cases pass. Failing: fuzz x25, int_overflow x4, negatives x2, order x2, whitespace x6, zero x2."
+    },
+    {
+      "name": "complexity",
+      "analyzer": "complexity",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "required": "O(1)",
+        "estimated": "O(1)",
+        "sizes": [
+          1,
+          10,
+          100
+        ],
+        "instruction_counts": [
+          122932,
+          122932,
+          122932
+        ],
+        "note": "This problem has no size parameter (every size gives the same input), so only O(1) can be shown."
+      },
+      "feedback": "Estimated O(1) (required O(1))."
+    },
+    {
+      "name": "memory_safety",
+      "analyzer": "memory_safety",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "flags": "-fsanitize=address,undefined",
+        "findings": {},
+        "valgrind": {
+          "definitely_lost_bytes": 0
+        }
+      },
+      "feedback": "ASan/UBSan clean."
+    },
+    {
+      "name": "readability",
+      "analyzer": "readability",
+      "status": "ok",
+      "score": 0.85,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 8.5,
+      "evidence": {
+        "model": "llama3.2:3b",
+        "temperature": 0,
+        "seed": 42,
+        "heuristic_score": 0.85,
+        "heuristic_parts": {
+          "comments": 0.5,
+          "names": 1.0,
+          "spacing": 1.0,
+          "structure": 1.0
+        },
+        "llm_error": "LLM disabled in rules.json (llm.enabled = false)",
+        "mode": "heuristic"
+      },
+      "feedback": "Looks readable."
+    },
+    {
+      "name": "originality",
+      "analyzer": "originality",
+      "status": "ok",
+      "score": 1.0,
+      "weight": 0.1,
+      "effective_weight": 0.1,
+      "contribution": 10.0,
+      "evidence": {
+        "max_similarity": 0.3333,
+        "most_similar_to": "submissions/subtract/subtract.c",
+        "threshold": 0.85,
+        "tokens": 74,
+        "compared_files": 1,
+        "ignored_identical_resubmission": [],
+        "top_matches": [
+          [
+            0.3333,
+            "submissions/subtract/subtract.c"
+          ]
+        ],
+        "llm_style_signals": [],
+        "llm_solutions": {
+          "status": "skipped: LLM disabled in rules.json (llm.enabled = false)",
+          "max_similarity": 0.0,
+          "closest": null,
+          "threshold": 0.9,
+          "compared": 0
+        }
+      },
+      "feedback": "max similarity 0.33 (safe)"
+    }
+  ],
+  "flags": [
+    "readability_used_heuristic_fallback"
+  ],
+  "counterexamples": [
+    {
+      "category": "whitespace",
+      "input": "9 4",
+      "expected": "5\n",
+      "got": "-5\n",
+      "note": "",
+      "why": "The program printed -5 = 4 - 9: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "zero",
+      "input": "0 5\n",
+      "expected": "-5\n",
+      "got": "5\n",
+      "note": "",
+      "why": "The program printed 5 = 5 - 0: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "zero",
+      "input": "5 0\n",
+      "expected": "5\n",
+      "got": "-5\n",
+      "note": "",
+      "why": "The program printed -5 = 0 - 5: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "whitespace",
+      "input": "9\n4\n",
+      "expected": "5\n",
+      "got": "-5\n",
+      "note": "",
+      "why": "The program printed -5 = 4 - 9: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "fuzz",
+      "input": "0 -1\n",
+      "expected": "1\n",
+      "got": "-1\n",
+      "note": "",
+      "why": "The program printed -1 = -1 - 0: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "test 01 (sample)",
+      "input": "10 3\n",
+      "expected": "7\n",
+      "got": "-7\n",
+      "note": "",
+      "why": "The program printed -7 = 3 - 10: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "test 02 (general)",
+      "input": "20 8\n",
+      "expected": "12\n",
+      "got": "-12\n",
+      "note": "",
+      "why": "The program printed -12 = 8 - 20: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "test 03 (general)",
+      "input": "3 10\n",
+      "expected": "-7\n",
+      "got": "7\n",
+      "note": "",
+      "why": "The program printed 7 = 10 - 3: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "whitespace",
+      "input": "9 4\r\n",
+      "expected": "5\n",
+      "got": "-5\n",
+      "note": "",
+      "why": "The program printed -5 = 4 - 9: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "test 04 (general)",
+      "input": "-4 -9\n",
+      "expected": "5\n",
+      "got": "-5\n",
+      "note": "",
+      "why": "The program printed -5 = -9 - -4: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "test 06 (order)",
+      "input": "1 100\n",
+      "expected": "-99\n",
+      "got": "99\n",
+      "note": "",
+      "why": "The program printed 99 = 100 - 1: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "order",
+      "input": "100 1\n",
+      "expected": "99\n",
+      "got": "-99\n",
+      "note": "",
+      "why": "The program printed -99 = 1 - 100: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "test 09 (whitespace)",
+      "input": "9   4\n",
+      "expected": "5\n",
+      "got": "-5\n",
+      "note": "",
+      "why": "The program printed -5 = 4 - 9: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "whitespace",
+      "input": "\t9 \t 4\n",
+      "expected": "5\n",
+      "got": "-5\n",
+      "note": "",
+      "why": "The program printed -5 = 4 - 9: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "whitespace",
+      "input": "  9 4  \n",
+      "expected": "5\n",
+      "got": "-5\n",
+      "note": "",
+      "why": "The program printed -5 = 4 - 9: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "test 12 (random)",
+      "input": "0 795333729\n",
+      "expected": "-795333729\n",
+      "got": "795333729\n",
+      "note": "",
+      "why": "The program printed 795333729 = 795333729 - 0: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "fuzz",
+      "input": "-156560267 0\n",
+      "expected": "-156560267\n",
+      "got": "156560267\n",
+      "note": "",
+      "why": "The program printed 156560267 = 0 - -156560267: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "test 11 (random)",
+      "input": "-252995062 0\n",
+      "expected": "-252995062\n",
+      "got": "252995062\n",
+      "note": "",
+      "why": "The program printed 252995062 = 0 - -252995062: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "fuzz",
+      "input": "-266837568 1\n",
+      "expected": "-266837569\n",
+      "got": "266837569\n",
+      "note": "",
+      "why": "The program printed 266837569 = 1 - -266837568: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "fuzz",
+      "input": "0 1163850118\n",
+      "expected": "-1163850118\n",
+      "got": "1163850118\n",
+      "note": "",
+      "why": "The program printed 1163850118 = 1163850118 - 0: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "fuzz",
+      "input": "1770880053 0\n",
+      "expected": "1770880053\n",
+      "got": "-1770880053\n",
+      "note": "",
+      "why": "The program printed -1770880053 = 0 - 1770880053: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "fuzz",
+      "input": "1930610996 1\n",
+      "expected": "1930610995\n",
+      "got": "-1930610995\n",
+      "note": "",
+      "why": "The program printed -1930610995 = 1 - 1930610996: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "negatives",
+      "input": "-1 2147483647\n",
+      "expected": "-2147483648\n",
+      "got": "2147483648\n",
+      "note": "",
+      "why": "The program printed 2147483648 = 2147483647 - -1: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "fuzz",
+      "input": "-1325370558 1\n",
+      "expected": "-1325370559\n",
+      "got": "1325370559\n",
+      "note": "",
+      "why": "The program printed 1325370559 = 1 - -1325370558: the operands are swapped (the problem asks for a - b)."
+    },
+    {
+      "category": "negatives",
+      "input": "-2147483647 1\n",
+      "expected": "-2147483648\n",
+      "got": "2147483648\n",
+      "note": "",
+      "why": "The program printed 2147483648 = 1 - -2147483647: the operands are swapped (the problem asks for a - b)."
+    }
+  ],
+  "suggestions": [],
+  "llm": {
+    "enabled": false,
+    "model": "llama3.2:3b",
+    "status": "LLM disabled in rules.json (llm.enabled = false)"
+  },
+  "llm_summary": null,
+  "usefulness_limitations": {
+    "usefulness": [
+      {
+        "use_case": "Large-course lab grading",
+        "example": "A 300-student C lab is graded unattended. For the sample add.c the agent reports the failing input '2147483647 1', the expected output 2147483648 and why `int` overflows, instead of a bare 'wrong answer'.",
+        "benefit": "Consistent, reproducible grades; TAs only review the borderline and flagged cases."
+      },
+      {
+        "use_case": "Instant feedback before the deadline",
+        "example": "A student runs the agent on a program that mallocs a result and never frees it (add_leak.c): LeakSanitizer and valgrind report the leak and the input that triggers it, and the correctness metric still shows 10/10.",
+        "benefit": "Students find memory bugs themselves, so fewer regrade requests."
+      },
+      {
+        "use_case": "Plagiarism and LLM-copy triage",
+        "example": "add_copy.c has renamed variables and a new comment but reaches similarity 1.00 with another student's file, so the report is flagged suspected_copy; solutions the local LLM writes for the same task are compared as well.",
+        "benefit": "The instructor reviews only flagged pairs instead of every submission (a flag is a lead, not proof)."
+      },
+      {
+        "use_case": "Coding-interview and hiring screens",
+        "example": "500 candidate submissions for 'add two integers safely' are ranked by correctness, edge-case handling and memory safety. A candidate whose program never halts (add_infinite.c) gets a partial report instead of blocking the batch.",
+        "benefit": "Fast first-round filtering where every score can be explained metric by metric."
+      }
+    ],
+    "limitations": [
+      {
+        "limitation": "Passing tests does not prove correctness",
+        "example": "add_hardcoded.c memorises the 10 hidden tests: the correctness metric gives it 20/20, yet it is wrong for almost every other input. Only the separate 10% 'logical' metric exposes it, so its overall grade (about 77/100) still looks like a pass.",
+        "mitigation": "Compare against a reference solution on corner cases and seeded fuzz inputs, and weight those metrics heavily."
+      },
+      {
+        "limitation": "Complexity is only measured on the inputs the agent generates",
+        "example": "add_slow_branch.c spins for billions of iterations when the first number exceeds 2,000,000,000. The problem has no size parameter, so the estimator always profiles the sample input '7 5' and reports O(1) with full marks, even though two hidden tests time out.",
+        "mitigation": "Use worst-case inputs in the generator and only trust this metric for problems that have a size parameter."
+      },
+      {
+        "limitation": "Short problems cause plagiarism false positives",
+        "example": "add_minimal.c is the obvious six-line scanf/printf solution written independently, yet its normalized tokens equal another student's, so it reaches similarity 1.00, is flagged suspected_copy and loses all originality points.",
+        "mitigation": "Require a minimum program size, let a human review every flag, and prefer problems with several valid solution shapes."
+      },
+      {
+        "limitation": "Readability scoring can be gamed",
+        "example": "Adding meaningless comments such as '// read' and '// print' to add.c (add_noisy_comments.c) raises the heuristic readability score from 0.19 to 0.56 although the single-letter names and single-function layout are unchanged; the heuristic is what runs when Ollama is unavailable.",
+        "mitigation": "Blend in an LLM review with a rubric, discard the LLM verdict when the code tries to instruct the reviewer, and have a human spot-check readability."
+      }
+    ]
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "valgrind": "valgrind-3.22.0",
+    "cppcheck": "Cppcheck 2.13.0",
+    "python": "3.13.18",
+    "lizard": "1.25.0"
+  },
+  "agent_log": [
+    "[rules] profile/subtract.json: 9 metrics, weights sum to 1.00",
+    "[llm] LLM disabled in rules.json (llm.enabled = false)",
+    "[first_pass] compiled (0 warning(s)), smoke run OK",
+    "[dispatch] correctness (correctness) -> ok, score 0.17",
+    "[dispatch] syntax (compiler_warnings) -> ok, score 1.00",
+    "[dispatch] structure (static_analysis) -> ok, score 1.00",
+    "[dispatch] modularity (modularity) -> ok, score 1.00",
+    "[dispatch] logical (edge_cases) -> ok, score 0.05",
+    "[dispatch] complexity (complexity) -> ok, score 1.00",
+    "[dispatch] memory_safety (memory_safety) -> ok, score 1.00",
+    "[dispatch] readability (readability) -> ok, score 0.85",
+    "[dispatch] originality (originality) -> ok, score 1.00",
+    "[profile] correctness 0.17 < 0.50; no other profile matches either",
+    "[collate] grade 72.30/100",
+    "[write] subtract_swapped.json and subtract_swapped.txt"
+  ]
+}
